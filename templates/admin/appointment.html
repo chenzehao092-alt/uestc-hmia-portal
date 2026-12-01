@@ -1,0 +1,2 @@
+{% extends "admin/operations_base.html" %}{% block workspace %}<header class="ops-hero"><div><a href="{% url 'admin:offices' %}">← 职务任期</a><h1>调整职务任期</h1><p>{{ person.username }} · {{ person.profile.name }}</p></div></header>
+<form class="ops-panel money-form" method="post">{% csrf_token %}{{ form.as_p }}<p>结束日期留空表示长期任职。保存后，本次设置会替换该账号原有任期。{% if person.pk == user.pk %}你正在调整自己的账号；若失去社长身份，将由其他在任社长管理任期。{% endif %}</p><footer><button>保存任职设置</button><a href="{% url 'admin:offices' %}">取消</a></footer></form>{% endblock %}

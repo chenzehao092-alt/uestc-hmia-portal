@@ -1,0 +1,24 @@
+{% extends "admin/operations_base.html" %}
+{% block workspace %}
+<header class="ops-hero">
+  <div><p class="overline">协会运营工作台</p><h1>活动时间轴</h1><p>按时间查看活动、活动资料和经费。</p></div>
+  {% if perms.club.add_entry %}<a class="op-btn light" href="{% url 'admin:club_entry_add' %}">＋ 新建活动</a>{% endif %}
+</header>
+<div class="ops-stats">
+  <div><span>活动总数</span><strong>{{ counts.total }}</strong></div>
+  <div><span>即将开始</span><strong>{{ counts.upcoming }}</strong></div>
+  <a href="{% url 'admin:expenses' %}"><span>财务单据 ↗</span><strong>{{ bill_count }}</strong></a>
+</div>
+<section class="ops-panel"><div class="panel-head"><h2>活动日程</h2><small>按开始时间倒序</small></div>
+<form class="filters" method="get"><input name="q" type="search" aria-label="搜索活动名称或主办方" placeholder="搜索活动名称或主办方" value="{{ query }}">
+<select name="sample" aria-label="内容来源"><option value="">全部内容</option><option value="history" {% if sample == 'history' %}selected{% endif %}>资料库历史活动</option><option value="1" {% if sample == '1' %}selected{% endif %}>示例</option><option value="0" {% if sample == '0' %}selected{% endif %}>非示例</option></select>
+<select name="state" aria-label="发布状态"><option value="">全部状态</option><option value="published" {% if state == 'published' %}selected{% endif %}>已发布</option><option value="draft" {% if state == 'draft' %}selected{% endif %}>草稿</option></select><button>筛选</button>{% if query or state or sample %}<a href="{% url 'admin:index' %}">重置</a>{% endif %}</form>
+{% if perms.club.change_entry %}<form id="event-actions" class="filters" action="{% url 'admin:club_entry_changelist' %}" method="post">{% csrf_token %}
+<label for="bulk-action">选中活动</label><select id="bulk-action" name="action" required><option value="">选择操作</option><option value="publish">发布</option>{% if perms.club.delete_entry %}<option value="delete_selected">删除</option>{% endif %}</select><button name="index" value="0">执行</button></form>{% endif %}
+<div class="timeline">{% for e in page %}{% ifchanged e.timeline_at|date:"Y" %}<h3 class="month">{{ e.timeline_at|date:"Y 年"|default:"年份待核实" }}</h3>{% endifchanged %}
+<div class="timeline-row">{% if perms.club.change_entry %}<input type="checkbox" form="event-actions" name="_selected_action" value="{{ e.pk }}" aria-label="选择 {{ e.title }}">{% endif %}<a class="node" href="{% url 'admin:activity' e.pk %}"><time{% if e.start %} datetime="{{ e.start|date:'c' }}"{% endif %}><b>{{ e.start|date:"m.d"|default:"—" }}</b>{{ e.timeline_time }}</time>
+<div class="node-copy"><small>{{ e.get_track_display }}{% if e.pending_count %} · {{ e.pending_count }} 份内容待审核{% endif %}{% if e.sample %} · 示例{% endif %}</small><strong>{{ e.title }}</strong><span>{{ e.place }}{% if e.activity_format %} · {{ e.get_activity_format_display }}{% endif %}</span>{% if e.confirmed_people %}<small>参与人 · {% for r in e.confirmed_people|slice:":3" %}{{ r.user.profile.name|default:r.user.username }}{% if not forloop.last %}、{% endif %}{% endfor %}{% if e.confirmed_people|length > 3 %} 等 {{ e.confirmed_people|length }} 人{% endif %}</small>{% endif %}</div>
+<span class="badge {% if e.published %}green{% endif %}">{% if e.published %}已发布{% else %}草稿{% endif %}</span><i class="node-arrow" aria-hidden="true">›</i></a>{% if perms.club.change_entry %}<a class="inline-edit" href="{% url 'admin:club_entry_change' e.pk %}">编辑</a>{% endif %}</div>
+{% empty %}<p class="empty">没有符合条件的活动。</p>{% endfor %}</div>
+{% include "admin/ops_pager.html" %}</section>
+{% endblock %}

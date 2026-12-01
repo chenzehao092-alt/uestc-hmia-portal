@@ -1,0 +1,2 @@
+请打开以下链接，重设你的协会账号密码：
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}

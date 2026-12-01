@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>{% block title %}协会首页{% endblock %} · 电子科技大学人机智能协会</title>
+  <link rel="icon" href="{% static 'association-emblem.png' %}">
+  <link rel="stylesheet" href="{% static 'site.css' %}?v=garden">
+  <link rel="stylesheet" href="{% static 'page-motion.css' %}">
+  <script src="{% static 'page-motion.js' %}" defer blocking="render"></script>
+  <script src="{% static 'site.js' %}?v=garden" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <div class="wrap topin">
+      <a class="brand" href="/" aria-label="人机智能协会首页">
+        <img src="{% static 'association-emblem.png' %}" alt="" width="36" height="36"><span>HMIA</span>
+      </a>
+      <div class="nav-shell">
+        <nav id="nav" aria-label="主导航">
+          <a href="/" {% if not navkey %}aria-current="page"{% endif %}>首页</a>
+          <a href="/activities/" {% if navkey == 'activities' %}aria-current="page"{% endif %}>活动广场</a>
+          <a href="/projects/" {% if navkey == 'projects' %}aria-current="page"{% endif %}>项目成果</a>
+          <a href="/about/" {% if navkey == 'about' %}aria-current="page"{% endif %}>关于协会</a>
+        </nav>
+        <button type="button" class="iconbtn search-trigger" aria-label="全站搜索"><i data-icon="search"></i></button>
+        <a class="btn primary loginlink" href="{% if user.is_authenticated %}/me/{% else %}/login/{% endif %}">{% if user.is_authenticated %}我的工作台{% else %}社员登录{% endif %}</a>
+        <button type="button" class="iconbtn hamburger" aria-expanded="false" aria-controls="nav" aria-label="打开导航"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  {% if messages %}<div class="wrap notices" aria-live="polite">{% for message in messages %}<div>{{ message }}</div>{% endfor %}</div>{% endif %}
+  <main id="main">{% block main %}{% endblock %}</main>
+  <footer><div class="wrap foot">
+    <a class="brand" href="/"><img src="{% static 'association-emblem.png' %}" width="30" height="30" alt=""><b>电子科技大学人机智能协会</b></a>
+    <div><a href="/about/">关于协会</a><a href="/me/">社员工作台</a>{% if user.is_staff %}<a href="/admin/">管理后台</a>{% endif %}</div>
+  </div></footer>
+  <dialog id="searchbox" aria-labelledby="search-title"><form method="get" action="/search/">
+    <div class="sectionline"><h2 id="search-title">全站搜索</h2><button type="button" class="iconbtn close-dialog" aria-label="关闭">×</button></div>
+    <label for="search-q">搜索活动、培训、机会和项目</label>
+    <div class="searchrow"><input id="search-q" name="q" placeholder="输入关键词，如「机器人」" required><button class="btn primary">搜索</button></div>
+  </form></dialog>
+</body>
+</html>

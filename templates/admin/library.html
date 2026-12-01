@@ -1,0 +1,4 @@
+{% extends "admin/operations_base.html" %}{% block workspace %}
+<header class="ops-hero"><div><p class="overline">协会资料库</p><h1>{{ title }}</h1></div>{% if installed %}<a class="op-btn light" href="{% url 'admin:library_zip' category %}">下载本类原始 ZIP</a>{% endif %}</header>
+<section class="ops-panel"><form class="filters" method="get"><input name="q" type="search" aria-label="按子目录或文件名查找" placeholder="按子目录或文件名查找" value="{{ query }}"><button>查找</button></form>
+{% for folder,name,size,number in files %}{% ifchanged folder %}<h2 class="month">{{ folder }}</h2>{% endifchanged %}<div class="bill-line"><a href="{% url 'admin:library_file' category number %}">{{ name }}</a><small>{{ size|filesizeformat }}</small></div>{% empty %}<p class="empty">{% if installed %}未找到匹配的文件。{% else %}当前服务器尚未导入这一分类的资料。{% endif %}</p>{% endfor %}</section>{% endblock %}

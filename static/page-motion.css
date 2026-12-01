@@ -1,0 +1,53 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  /* Keep each site's navigation above the turning page. */
+  .top { view-transition-name: site-chrome; }
+  #header { view-transition-name: admin-chrome; }
+  #nav-sidebar { view-transition-name: admin-sidebar; }
+
+  ::view-transition-group(root) { animation-duration: 300ms; }
+  ::view-transition-old(root) { animation: surface-out 220ms ease-out both; }
+  ::view-transition-new(root) { animation: surface-in 300ms cubic-bezier(.2,.7,.2,1) both; }
+  ::view-transition-group(site-chrome),
+  ::view-transition-group(admin-chrome),
+  ::view-transition-group(admin-sidebar) { z-index: 3; animation-duration: 180ms; }
+
+  html[data-page-turn="quiet"]::view-transition-group(root),
+  html[data-page-turn="quiet"]::view-transition-old(root),
+  html[data-page-turn="quiet"]::view-transition-new(root) { animation-duration: 140ms; }
+  html[data-page-turn="open"]::view-transition-new(root) { animation: detail-in 380ms cubic-bezier(.2,.75,.2,1) both; }
+  html[data-page-turn="return"]::view-transition-new(root) { animation: list-in 325ms ease-out both; }
+
+  ::view-transition-group(story-cover) {
+    z-index: 2;
+    animation-duration: 470ms;
+    animation-timing-function: cubic-bezier(.22,.75,.18,1);
+    overflow: clip;
+    border-radius: 4px;
+  }
+  ::view-transition-old(story-cover),
+  ::view-transition-new(story-cover) { height: 100%; object-fit: cover; }
+
+  .page-arrival { animation: surface-in 210ms ease-out; }
+  .exhibit-title.chapter-in h2, .journal-head.chapter-in h2,
+  .join-scene.chapter-in h2 { animation: title-in 680ms cubic-bezier(.2,.8,.2,1) backwards; }
+  .study.chapter-in .study-copy { animation: copy-in 560ms cubic-bezier(.2,.8,.2,1) backwards; }
+  .study.chapter-in .study-image { animation: uncover 850ms 80ms cubic-bezier(.18,.72,.18,1) backwards; }
+  .study.chapter-in .study-image img { animation: settle-image 1s 80ms cubic-bezier(.2,.76,.2,1) backwards; }
+  .entrycard.chapter-in .cover { animation: uncover 640ms cubic-bezier(.2,.75,.18,1) backwards; }
+  .entrycard.chapter-in .cardbody { animation: copy-in 450ms 90ms ease-out backwards; }
+  .calendar.chapter-in .agenda { animation: copy-in 430ms ease-out backwards; }
+  .calendar.chapter-in .agenda:nth-child(2) { animation-delay: 55ms; }
+  .calendar.chapter-in .agenda:nth-child(3) { animation-delay: 110ms; }
+  .calendar.chapter-in .agenda:nth-child(4) { animation-delay: 165ms; }
+
+  @keyframes surface-out { to { opacity: 0; } }
+  @keyframes surface-in { from { opacity: 0; } }
+  @keyframes detail-in { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes list-in { from { opacity: 0; transform: translateY(-6px); } }
+  @keyframes uncover { from { clip-path: inset(0 0 86% 0); } to { clip-path: inset(0); } }
+  @keyframes settle-image { from { transform: scale(1.045); } to { transform: scale(1); } }
+  @keyframes title-in { from { opacity: .1; transform: translateY(18px); filter: blur(2px); } }
+  @keyframes copy-in { from { opacity: .12; transform: translateY(12px); } }
+}

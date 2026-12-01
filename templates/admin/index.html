@@ -1,0 +1,27 @@
+{% extends "admin/index.html" %}
+{% load desk %}
+{% block content_title %}
+  <header class="desk-hero">
+    <div class="desk-caption"><h1>{{ title }}</h1><em lang="en">Association<br>Desk</em></div>
+  </header>
+{% endblock %}
+{% block content %}
+  <div id="content-main" class="desk-apps">
+    {% for app in app_list %}
+      <section class="desk-app">
+        <h2 class="desk-app-title"><a href="{{ app.app_url }}">{{ app.name }}</a></h2>
+        {% for group, models in app|business_sections %}
+          <div class="desk-group">
+            {% if group != app.name %}<h3>{{ group }}</h3>{% endif %}
+            <ul class="desk-models">
+              {% for model in models %}
+                <li>{% if model.admin_url %}<a class="desk-model" href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}<span class="desk-model">{{ model.name }}</span>{% endif %}
+                {% if model.add_url %}<a class="desk-add" href="{{ model.add_url }}" aria-label="添加{{ model.name }}">＋ 添加</a>{% endif %}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </section>
+    {% empty %}<p>当前账号没有可查看的管理项目。</p>{% endfor %}
+  </div>
+{% endblock %}

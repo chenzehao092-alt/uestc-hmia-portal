@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · 项目成果{% endblock %}
+{% block main %}
+<div class="wrap inner">
+  <header class="directory-head"><div class="dir-copy">
+    <a class="crumb" href="{% url 'projects' %}">← 项目成果</a>
+    <h1>{{ item.title }}</h1><p>{{ item.get_track_display }}{% if item.credit %} · {{ item.credit }}{% endif %} · {{ item.recorded_period|default:"时间待核实" }}</p>
+  </div></header>
+  {% if item.state != "approved" %}<p class="tag">{{ item.get_state_display }}</p>{% endif %}
+  <article class="panel pad article"><h2>成果说明</h2>{{ item.description|linebreaks }}
+    {% if sources %}<section><h2>提交文本与出处</h2><ul>{% for source in sources %}
+      <li>{% if source.can_read %}<a href="{% url 'archive_document' source.document_id %}">{{ source.citation }} · 下载原件</a>{% else %}{{ source.citation }} <small class="muted">{% if source.document_id %}原件限授权查看{% else %}仅收录出处{% endif %}</small>{% endif %}</li>
+    {% endfor %}</ul></section>{% endif %}
+    {% if show_resources and item.link %}<p><a href="{{ item.link }}" rel="noreferrer">查看作品 ↗</a></p>{% endif %}
+    {% if show_resources and item.file %}<p><a href="{% url 'result_file' item.pk %}">下载成果附件</a></p>{% endif %}
+    {% if show_entry %}<p>关联活动 · <a href="{% url 'detail' item.entry_id %}">{{ item.entry.title }}</a></p>{% endif %}
+  </article>
+  {% if item.state == "returned" and user.pk == item.author_id %}<a class="btn primary" href="{% url 'result_revise' item.pk %}">修改并重新提交</a>{% endif %}
+</div>
+{% endblock %}

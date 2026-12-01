@@ -1,0 +1,28 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}
+  {% if has_permission and not is_popup and title %}
+    <header class="ops-hero model-heading"><div>
+      <p class="overline">协会运营工作台</p>
+      <h1>{% if cl %}{{ opts.verbose_name_plural }}{% else %}{{ title }}{% endif %}</h1>
+    </div></header>
+  {% else %}{{ block.super }}{% endif %}
+{% endblock %}
+{% block responsive %}
+  {{ block.super }}
+  <link rel="icon" href="{% static 'association-emblem.png' %}">
+  <link rel="stylesheet" href="{% static 'admin-glass.css' %}">
+  <link rel="stylesheet" href="{% static 'admin-operations.css' %}?v=workspace2">
+{% endblock %}
+{% block branding %}
+  <div id="site-name">
+    <a href="{% url 'admin:index' %}">
+      <img src="{% static 'association-emblem.png' %}" width="42" height="42" alt="">
+      <span>{{ site_header }}<small lang="en">UESTC · HMIA</small></span>
+    </a>
+  </div>
+  {% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+
+{% block welcome-msg %}{{ user.username }} · {% if perms.club.change_office %}社长{% else %}管理员{% endif %}{% endblock %}

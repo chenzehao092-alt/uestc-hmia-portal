@@ -1,0 +1,5 @@
+{% extends "admin/operations_base.html" %}
+{% block workspace %}<header class="ops-hero"><div><p class="overline">协会运营工作台</p><h1>职务任期</h1><p>任期按北京时间生效，到期后自动恢复社员身份。</p></div></header>
+<section class="ops-panel"><form method="get" class="filters"><input name="q" type="search" placeholder="搜索账号或姓名" aria-label="搜索账号或姓名" value="{{ query }}"><button>查询</button></form>
+{% for person in page %}<div class="bill-line"><div><strong>{{ person.profile.name|default:person.username }}</strong><br><small>{{ person.username }}</small></div><div>
+{% if person.office %}{{ person.office.get_role_display }} · {% if person.office.start > today %}未开始{% elif person.office.end and person.office.end < today %}已到期（现为社员）{% else %}在任{% endif %}<br><small>{{ person.office.start|date:"Y-m-d" }} 至 {{ person.office.end|date:"Y-m-d"|default:"长期" }}</small>{% else %}社员{% endif %}</div>{% if perms.club.change_office %}<a href="{% url 'admin:appoint' person.pk %}">调整任职</a>{% endif %}</div>{% empty %}<p>未找到账号。</p>{% endfor %}{% include "admin/ops_pager.html" %}</section>{% endblock %}

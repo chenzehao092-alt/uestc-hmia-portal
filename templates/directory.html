@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block main %}
+<div class="wrap inner directory">
+  <header class="directory-head">
+    <div class="dir-art" aria-hidden="true"></div>
+    <div class="dir-copy"><a class="crumb" href="/">协会首页 /</a>
+      <h1>{{ title }}</h1>
+      <em class="display-en" lang="en">{% if section == 'activities' %}Activity Index{% elif section == 'projects' %}Project Archive{% else %}Search{% endif %}</em>
+    </div>
+    {% if section == 'projects' %}<a class="btn soft result-submit" href="{% if perms.club.add_projectresult %}{% url 'admin:club_projectresult_add' %}{% else %}{% url 'result_submit' %}{% endif %}">{% if perms.club.add_projectresult %}新增成果{% else %}提交项目成果{% endif %}</a>{% endif %}
+  </header>
+  <div class="catalog-layout">
+    <form class="filters catalog-filters" method="get">
+      <label>关键词<input name="q" value="{{ query }}" placeholder="{% if section == 'projects' %}搜索成果、署名或活动{% else %}搜索名称、方向或主办方{% endif %}"></label>
+      <label>研究方向<select name="track"><option value="">全部方向</option>{% for k,v in tracks %}<option value="{{ k }}" {% if k == track %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      {% if section == "search" %}{% include "search_category.html" %}{% endif %}
+      {% if section != "projects" %}<label class="check"><input name="open" type="checkbox" {% if request.GET.open %}checked{% endif %}>仅开放中</label>{% endif %}
+      <div class="filter-buttons"><button class="btn primary">筛选</button><a href="/{{ section }}/" class="more">重置</a></div>
+    </form>
+    <section class="catalog-results" aria-label="{{ title }}列表">
+      <p class="count muted">{% with total_results=results|length %}共 {{ rows|length|add:total_results }} 项{% endwith %}</p>
+      <div class="{% if section == 'projects' %}project-catalog{% else %}index-catalog{% endif %}">
+        {% for item in results %}<a class="entrycard result-card" href="{% url 'result_detail' item.pk %}"><div class="cardbody">
+          <div class="metarow"><span class="cat">{{ item.get_track_display }}</span><small>项目成果</small></div>
+          <h3>{{ item.title }}</h3><p>{{ item.description|truncatechars:120 }}</p>
+          <div class="cardfoot">{% if item.credit %}<span>{{ item.credit }}</span>{% endif %}<span>{{ item.recorded_period|default:"时间待核实" }}</span></div>
+        </div></a>{% endfor %}
+        {% for e in rows %}{% include "card.html" %}{% endfor %}
+        {% if not rows and not results %}<div class="empty">{% if section == "projects" and not query and not track %}暂无已发布的项目成果。社员可以提交研究报告、作品或竞赛成果，审核通过后在这里展示。{% else %}没有找到符合条件的内容，试试其他关键词。{% endif %}</div>{% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

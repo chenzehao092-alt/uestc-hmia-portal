@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block bodyclass %}home-page{% endblock %}
+{% block head %}
+  <link rel="preload" as="image" media="(min-width:651px)" href="{% static 'art/signal-garden.webp' %}">
+  <link rel="preload" as="image" media="(max-width:650px)" href="{% static 'art/signal-garden-mobile.webp' %}">
+  <script defer src="{% static 'neural-flow.js' %}?v=chapters"></script>
+{% endblock %}
+{% block main %}
+<section class="stage" aria-labelledby="stage-title">
+  <picture class="scenery" aria-hidden="true">
+    <source media="(max-width:650px)" srcset="{% static 'art/signal-garden-mobile.webp' %}">
+    <img src="{% static 'art/signal-garden.webp' %}" alt="" fetchpriority="high">
+  </picture>
+  <video class="garden-motion" aria-hidden="true" tabindex="-1" muted playsinline loop preload="none"
+    data-desktop="{% static 'art/garden-loop.mp4' %}" data-mobile="{% static 'art/garden-loop-mobile.mp4' %}"></video>
+  <div class="stage-content">
+    <p class="signature"><b>UESTC</b><span>电子科技大学人机智能协会</span></p>
+    <h1 id="stage-title" lang="en"><em>Where Minds Meet<br>Machines</em></h1>
+    <p class="stage-intro">从脑电信号到机器人的第一步。<br>在这里，一起探索脑机接口与具身智能。</p>
+    <div class="stage-actions">
+      <a class="btn soft" href="/activities/">探索活动</a>
+    </div>
+  </div>
+  <a class="stage-scroll" href="#research" aria-label="向下浏览研究方向"><span></span></a>
+  <button class="motion-toggle" type="button" aria-label="暂停背景动效" aria-pressed="false" hidden><i aria-hidden="true"></i></button>
+</section>
+<section id="research" class="research wrap" aria-labelledby="research-title">
+  <header class="exhibit-title"><p>研究方向</p><h2 id="research-title" lang="en"><em>Fields of Study</em></h2></header>
+  <article class="study">
+    <div class="study-copy">
+      <p class="kicker" lang="en">Brain–Computer Interface</p><h3>脑机接口</h3>
+      <p>从头皮电极捕捉的微弱波形出发，学习信号采集、去噪与解码，把人的意图转化为可用的指令。</p>
+      <a class="btn soft" href="/activities/?track=bci">浏览脑机接口活动</a>
+    </div>
+    <div class="study-image"><img loading="lazy" src="{% static 'art/eeg.webp' %}" alt="脑电采集帽上的电极与信号导线"></div>
+  </article>
+  <article class="study reverse">
+    <div class="study-copy"><p class="kicker" lang="en">Embodied Intelligence</p><h3>具身智能</h3>
+      <p>让机器人在真实环境中感知、决策和行动。从仿真中的一条轨迹，到实验台上一次准确的抓取。</p>
+      <a class="btn soft" href="/activities/?track=robot">浏览具身智能活动</a>
+    </div>
+    <div class="study-image"><img loading="lazy" src="{% static 'art/robot.webp' %}" alt="实验台上的关节机械臂"></div>
+  </article>
+</section>
+<section class="journal-band"><div class="wrap journal">
+  <div class="sectionline journal-head"><div><p class="kicker" lang="en">Field Notes</p><h2>近期活动</h2></div><a class="more" href="/activities/">查看全部活动</a></div>
+  <div class="homecards">{% for e in cards %}{% include "card.html" %}{% empty %}<p>新的活动发布后将显示在这里。</p>{% endfor %}</div>
+  <section class="calendar"><h2>协会日程</h2><div class="agendalist">
+    {% for e in agenda %}<a class="agenda" href="/entry/{{ e.pk }}/"><time datetime="{{ e.start|date:'c' }}">{{ e.start|date:'m.d' }}</time><strong>{{ e.title }}</strong><small>{{ e.start|date:'H:i' }} · {{ e.get_kind_display }}</small></a>{% empty %}<p>暂无近期日程。</p>{% endfor %}
+  </div></section>
+</div></section>
+<section class="join-scene">
+  <div class="wrap"><h2 lang="en"><em>Human meets Machine.</em></h2>
+  <div class="actions">{% if not user.is_authenticated %}<a class="btn primary" href="/register/">加入协会</a>{% endif %}<a class="btn soft" href="/me/">我的成长档案</a></div></div>
+</section>
+{% endblock %}

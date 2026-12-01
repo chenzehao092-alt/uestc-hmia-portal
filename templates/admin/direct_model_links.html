@@ -1,0 +1,17 @@
+<table class="direct-model-links" aria-label="管理页面"><tbody>
+  {% for app in available_apps %}{% for model in app.models %}
+    {% firstof model.admin_url model.add_url as destination %}
+    {% if model.object_name == 'AssociationContact' %}{% url 'admin:club_associationcontact_change' 1 as destination %}{% endif %}
+    {% if destination and model.object_name != 'Entry' and model.object_name != 'Finance' and model.object_name != 'ProjectResult' %}<tr{% if destination in request.path %} class="current-model"{% endif %}>
+      <th scope="row"><a href="{{ destination }}"{% if destination == request.path %} aria-current="page"{% endif %}>{{ model.name }}</a></th>
+    </tr>{% endif %}
+    {% if model.object_name == 'Profile' and perms.club.view_projectresult %}
+      {% url 'admin:club_projectresult_changelist' as result_list %}
+      <tr{% if result_list in request.path %} class="current-model"{% endif %}><th scope="row"><a href="{{ result_list }}"{% if result_list in request.path %} aria-current="page"{% endif %}>项目成果</a></th></tr>
+    {% endif %}
+  {% endfor %}{% endfor %}
+  <tr><th scope="row"><a href="{% url 'admin:offices' %}"{% if area == "offices" %} aria-current="page"{% endif %}>职务任期</a></th></tr>
+  <tr><th class="library-nav-title" scope="col">协会资料库</th></tr>
+  {% for key, info in library_categories %}<tr><th scope="row"><a href="{% url 'admin:library' key %}"{% if key == category %} aria-current="page"{% endif %}>{{ info.0 }}</a></th></tr>{% endfor %}
+  {% if baidu_share %}<tr><th scope="row"><a href="{{ baidu_share }}" target="_blank" rel="noreferrer">共享视频 · 百度网盘 ↗</a></th></tr>{% endif %}
+</tbody></table>

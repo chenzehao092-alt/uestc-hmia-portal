@@ -1,0 +1,5 @@
+{% if widget.is_initial %}
+  <a href="{% url 'result_file' widget.value.instance.pk %}">下载当前附件</a>
+  {% if not widget.required %}<label><input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"{% if widget.attrs.checked %} checked{% endif %}>移除当前附件</label>{% endif %}
+{% endif %}
+<input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>

@@ -1,0 +1,2 @@
+{% if widget.is_initial %}<span>已上传配图</span> <label><input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"> 移除当前配图</label><br>{% endif %}
+<input type="file" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>

@@ -1,0 +1,1 @@
+<label>类别<select name="kind"><option value="">全部类别</option>{% for k,v in types %}<option value="{{ k }}" {% if k == kind %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>

@@ -1,0 +1,22 @@
+{% extends "admin/operations_base.html" %}
+{% block workspace %}
+<header class="ops-hero"><div><a class="back" href="{% url 'admin:index' %}">← 活动时间轴</a><p class="overline">{{ entry.get_kind_display }} · {{ entry.get_track_display }}</p><h1>{{ entry.title }}</h1><p>{{ entry.summary }}</p></div>{% if perms.club.change_entry %}<a class="op-btn light" href="{% url 'admin:club_entry_change' entry.pk %}">编辑活动</a>{% endif %}</header>
+{% if entry.cover %}<img class="activity-cover" src="{% url 'entry_cover' entry.pk %}" alt="{{ entry.title }}配图">{% endif %}
+<div class="workspace-grid"><section class="ops-panel"><div class="panel-head"><h2>活动记录</h2></div><dl class="facts">
+<dt>开始时间</dt><dd>{{ entry.start_label }}</dd><dt>报名截止</dt><dd>{{ entry.deadline|date:"Y-m-d H:i"|default:"未填写" }}</dd><dt>参与名额</dt><dd>{% if entry.capacity %}{{ entry.capacity }} 人{% else %}未设置{% endif %}</dd>
+<dt>地点</dt><dd>{{ entry.place }}</dd></dl></section><section class="ops-panel"><div class="panel-head"><h2>活动管理</h2></div><dl class="facts"><dt>主办方</dt><dd>{{ entry.host }}</dd><dt>负责人</dt><dd>{{ entry.owner.get_full_name|default:entry.owner|default:"未登记" }}</dd></dl>
+<div class="panel-links">{% if roster %}<a href="{% url 'roster' entry.pk %}">管理报名与评审 →</a>{% elif perms.club.view_participation %}<a href="{% url 'admin:club_participation_changelist' %}?entry__id__exact={{ entry.pk }}">查看参与记录 →</a>{% endif %}</div></section></div>
+<section class="ops-panel"><div class="panel-head"><h2>活动成果</h2><a href="{% url 'admin:club_projectresult_add' %}?entry={{ entry.pk }}&amp;track={{ entry.track }}">＋ 添加成果</a></div>
+{% for item in entry.results.all %}<div class="bill-line"><a href="{% url 'admin:club_projectresult_change' item.pk %}">{{ item.title }}</a><span>{{ item.get_state_display }}</span></div>{% empty %}<p>本场活动暂无成果。</p>{% endfor %}</section>
+{% include "admin/activity_people.html" %}
+{% with documents=entry.archive_documents.all uploads=entry.materials.all %}<section class="ops-panel">
+  <div class="panel-head"><h2>活动资料 <small>{{ documents|length|add:uploads.count }} 份</small></h2>{% if documents %}<a href="{% url 'admin:history_files' %}?event={{ entry.archive_key }}">查找材料与核对归属 →</a>{% endif %}</div>
+  {% for doc in uploads %}<div class="bill-line"><a href="{% url 'material' doc.pk %}">{{ doc.title }}</a><small>{{ doc.get_audience_display }}</small></div>{% endfor %}
+  {% regroup documents by event_folder as folders %}
+  {% for folder in folders %}<details{% if folders|length == 1 %} open{% endif %}><summary>{{ folder.grouper }}（{{ folder.list|length }}）</summary>
+    {% for doc in folder.list %}<div class="bill-line"><a href="{% url 'archive_document' doc.pk %}">{{ doc.filename }}</a></div>{% endfor %}
+  </details>{% empty %}{% if not uploads %}<p>暂无活动资料。</p>{% endif %}{% endfor %}
+</section>{% endwith %}
+<section class="ops-panel"><div class="panel-head"><h2>财务与报销 <small>{{ bill_count }} 笔可见单据</small></h2><a href="{% url 'admin:file_bill' %}?entry={{ entry.pk }}">＋ 新建关联单据</a></div>
+{% for bill in rows %}<div class="bill-line"><strong>{{ bill.title }}</strong><span>{{ bill.get_kind_display }} · ¥{{ bill.amount }}</span></div>{% empty %}<p class="empty">暂无可查看的活动单据。</p>{% endfor %}<div class="panel-links"><a href="{% url 'admin:expenses' %}?entry={{ entry.pk }}">查看活动账目 →</a></div></section>
+{% endblock %}

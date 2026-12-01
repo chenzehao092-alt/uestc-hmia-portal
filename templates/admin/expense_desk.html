@@ -1,0 +1,14 @@
+{% extends "admin/operations_base.html" %}
+{% block workspace %}
+<header class="ops-hero"><div><p class="overline">协会运营工作台</p><h1>财务与报销</h1><p>{% if entry %}{{ entry.title }} · <a href="{% url 'admin:expenses' %}">查看全部活动</a>{% elif manager or perms.club.view_finance %}查看协会单据、预算和实际收付。{% else %}查看本人经办的单据。{% endif %}</p></div><a class="op-btn light" href="{% url 'admin:file_bill' %}{% if entry %}?entry={{ entry.pk }}{% endif %}">＋ 新建单据</a></header>
+<div class="ops-stats"><div><span>登记预算（元）</span><strong>{{ totals.budget|default:0|floatformat:2 }}</strong></div><div><span>实际收入（元）</span><strong>{{ totals.income|default:0|floatformat:2 }}</strong></div><div><span>已付支出（元）</span><strong>{{ totals.expense|default:0|floatformat:2 }}</strong></div></div>
+<section class="ops-panel"><div class="panel-head"><h2>收支与报销单据</h2><small>{{ page.paginator.count }} 笔</small></div>
+<form method="get" class="filters">{% if entry %}<input type="hidden" name="entry" value="{{ entry.pk }}">{% endif %}
+<select name="kind" aria-label="单据类型"><option value="">全部类型</option>{% for k,t in kinds %}<option value="{{ k }}" {% if k == kind %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+<button>筛选</button></form>
+{% for bill in page %}<article class="bill"><div class="bill-top"><div><small>{{ bill.get_kind_display }} · {{ bill.created|date:"Y-m-d" }}</small><h3>{{ bill.title }}</h3></div><div class="amount">¥{{ bill.amount }}</div></div>
+<p>{{ bill.entry.title|default:"协会公共经费" }} · {{ bill.applicant.get_full_name|default:bill.applicant.username }} · {{ bill.source }}</p>
+<p>{% if bill.kind != "budget" %}累计收付 ¥{{ bill.paid }}{% endif %}{% if bill.reference %} · 单号 {{ bill.reference }}{% endif %}{% if bill.receipt %}{% if manager or bill.applicant == user %} · <a href="{% url 'receipt' bill.pk %}">下载凭证</a>{% endif %}{% endif %}</p>
+{% if manager and bill.kind != 'budget' and bill.paid < bill.amount %}<form method="post" class="bill-actions" action="{% url 'admin:process_bill' bill.pk %}">{% csrf_token %}<label>累计收付金额<input type="number" name="total" step=".01" max="{{ bill.amount }}" required></label><label>流水号<input name="reference" maxlength="120" required></label><button name="action" value="pay">登记收付</button></form>{% endif %}</article>
+{% empty %}<p class="empty">暂无符合条件的单据。</p>{% endfor %}{% include "admin/ops_pager.html" %}</section>
+{% endblock %}

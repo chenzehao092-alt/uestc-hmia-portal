@@ -1,0 +1,1 @@
+{% if item.text %}<p>{{ item.text|linebreaksbr }}</p>{% endif %}{% if item.file %}<a href="{% url 'contribution_attachment' item.pk %}">下载附件</a>{% endif %} {% if item.link %}<a href="{{ item.link }}" target="_blank" rel="noreferrer">打开作品链接</a>{% endif %}

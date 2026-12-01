@@ -1,0 +1,10 @@
+.git
+.venv
+instance
+staticfiles
+.env
+.env.*
+*.zip
+.ruff_cache
+**/__pycache__
+**/*.pyc

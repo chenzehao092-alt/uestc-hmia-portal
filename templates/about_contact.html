@@ -1,0 +1,27 @@
+<section class="panel pad about-contact" aria-labelledby="about-contact-title">
+  <h2 id="about-contact-title">联系我们</h2>
+  {% if contact.email or contact.phone or contact.wechat or contact.wechat_public or contact.qq_group or contact.address %}
+    <dl class="about-contact-list">
+      {% if contact.email %}
+        <div><dt>协会邮箱</dt><dd><a href="mailto:{{ contact.email|urlencode:"@" }}">{{ contact.email }}</a></dd></div>
+      {% endif %}
+      {% if contact.phone %}
+        <div><dt>联系电话</dt><dd><a href="tel:{{ contact.phone_dial }}">{{ contact.phone }}</a></dd></div>
+      {% endif %}
+      {% if contact.wechat %}
+        <div><dt>微信号</dt><dd>{{ contact.wechat }}</dd></div>
+      {% endif %}
+      {% if contact.wechat_public %}
+        <div><dt>微信公众号</dt><dd>{{ contact.wechat_public }}</dd></div>
+      {% endif %}
+      {% if contact.qq_group %}
+        <div><dt>QQ群</dt><dd>{{ contact.qq_group }}</dd></div>
+      {% endif %}
+      {% if contact.address %}
+        <div><dt>联系地址</dt><dd>{{ contact.address }}</dd></div>
+      {% endif %}
+    </dl>
+  {% else %}
+    <p class="muted">协会联系方式待公布。</p>
+  {% endif %}
+</section>

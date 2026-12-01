@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+instance/
+staticfiles/
+.env
+.env.*
+!.env.example
+.ruff_cache/
+*.sqlite3*
+*.zip
+*.tar
+*.tar.gz
+*.pem
+*.key
+八个后台管理员账号.txt

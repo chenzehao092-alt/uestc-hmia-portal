@@ -1,0 +1,1 @@
+<h2>已审核的个人活动内容</h2>{% for item in approved_work %}<article class="record form-row"><strong>{{ item.title }}</strong><p>{{ item.record.entry.title }} · {{ item.reviewed|date:"Y-m-d" }} 审核通过</p>{% include "contribution_body.html" %}</article>{% empty %}<p>暂无已审核的提交。</p>{% endfor %}

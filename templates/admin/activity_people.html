@@ -1,0 +1,6 @@
+<section class="ops-panel"><div class="panel-head"><h2>参与人与已审核内容</h2></div>
+{% if entry.roster_notes %}<h3>资料记载的人员</h3><p>{{ entry.roster_notes|linebreaksbr }}</p>{% endif %}
+{% for person in people %}<article class="bill"><strong>{{ person.user.profile.name|default:person.user.username }}</strong> <small>{{ person.user.username }} · {{ person.get_state_display }}</small>
+{% for item in person.approved_items %}<div class="record"><h3>{{ item.title }}</h3>{% include "contribution_body.html" %}</div>{% empty %}<p>暂无已审核内容。</p>{% endfor %}</article>{% empty %}<p>暂无已确认参与的社员。</p>{% endfor %}</section>
+<section class="ops-panel"><div class="panel-head"><h2>待审核的活动内容</h2></div>{% for item in pending_items %}<article class="bill"><h3>{{ item.title }}</h3><p>{{ item.record.user.profile.name|default:item.record.user.username }} · {{ item.created|date:"Y-m-d H:i" }}</p>{% include "contribution_body.html" %}
+{% if item.record.user_id != user.pk %}<form class="bill-actions" method="post" action="{% url 'admin:moderate_contribution' item.pk %}">{% csrf_token %}<label>审核意见（退回时必填）<input name="note" maxlength="500"></label><button name="decision" value="approved">审核通过</button><button class="secondary" name="decision" value="returned">退回</button></form>{% else %}<p>由其他管理员审核。</p>{% endif %}</article>{% empty %}<p>暂无待审核内容。</p>{% endfor %}</section>

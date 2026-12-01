@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}社员登录{% endblock %}
+{% block main %}
+<section class="access-layout wrap">
+  <div class="access-cover" aria-hidden="true"><em lang="en">Member<br>Entrance</em></div>
+  <div class="access-form">
+    <h1>社员登录</h1><p class="muted">查看你的报名、申请和成长记录。</p>
+    <form method="post" class="stack">{% csrf_token %}{{ form.non_field_errors }}
+      <label>邮箱或管理员用户名<input name="username" value="{{ form.username.value|default:'' }}" autocomplete="username" required autofocus></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+      <input type="hidden" name="next" value="{{ next }}"><button class="btn primary wide">登录</button>
+    </form>
+    <div class="split"><a href="/register/">注册协会账号</a><a href="/password/">忘记密码</a></div>
+  </div>
+</section>
+{% endblock %}

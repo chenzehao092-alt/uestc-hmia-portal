@@ -1,0 +1,110 @@
+@font-face {
+  font-family: Barlow;
+  src: url("fonts/Barlow-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-display: swap;
+}
+html:root, html:root[data-theme] {
+  --font-family-primary: Barlow,"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+  --primary:#292925;--secondary:#343530;--accent:#eadfbd;--primary-fg:#f6f4ea;
+  --header-color:#e0ddd4;--header-branding-color:white;--header-bg:#090909;--header-link-color:#f7f5ec;
+  --breadcrumbs-bg:#1c1c19;--breadcrumbs-fg:#ceccc3;--breadcrumbs-link-fg:#f5f2e9;
+  --body-bg:light-dark(#f8f7f4,#0b0b0a);--body-fg:light-dark(#302f2a,#e2ded3);
+  --body-quiet-color:light-dark(#59574f,#b8b6ae);--body-medium-color:var(--body-fg);
+  --body-loud-color:light-dark(#151512,#fcfbf5);
+  --link-fg:light-dark(#675323,#e1cfa0);--link-hover-color:light-dark(#403414,#f9e4ab);
+  --link-selected-fg:var(--link-fg);--hairline-color:light-dark(#d9d6cd,#34332d);
+  --border-color:light-dark(#b5b0a4,#5a574e);--darkened-bg:light-dark(#efede6,#1c1b18);
+  --selected-bg:light-dark(#e8e5da,#26251f);--selected-row:light-dark(#eee3c8,#423927);
+  --button-bg:#393932;--button-hover-bg:#545448;--button-fg:white;--default-button-bg:#545035;--default-button-hover-bg:#403c28;
+  --object-tools-bg:var(--button-bg);--object-tools-hover-bg:var(--button-hover-bg);--object-tools-fg:white;
+  --glass-panel:light-dark(#fffefa,#141412);
+}
+html[data-theme=auto] {color-scheme:light dark}
+html[data-theme=light] {color-scheme:light}
+html[data-theme=dark] {color-scheme:dark}
+body {background:var(--body-bg);font-family:var(--font-family-primary)}
+#header {
+  min-height:66px;box-sizing:border-box;background:#090909;
+  border-bottom:1px solid #3b3a34;padding:12px clamp(16px,3.3vw,58px);
+}
+#site-name a {display:flex;align-items:center;gap:12px;font-size:1.12rem;font-weight:650;letter-spacing:.04em;color:white}
+#site-name span {line-height:1.4}
+#site-name small {display:block;font-size:.64rem;letter-spacing:.23em;color:#bebbb2;font-weight:500}
+#user-tools {font-size:.82rem;line-height:1.6;letter-spacing:.02em;text-transform:none}
+#user-tools a,#logout-form button {text-transform:none;border-bottom-color:#89b0b044}
+div.breadcrumbs {padding:10px clamp(16px,3.3vw,58px);font-size:.84rem}
+#content {padding:26px clamp(16px,3vw,48px) 40px}
+#content h1 {font-size:clamp(1.45rem,2.3vw,2.65rem);letter-spacing:-.035em;font-weight:600;color:var(--body-loud-color)}
+#content h2 {font-weight:600}
+#content :focus-visible,#nav-sidebar :focus-visible,#header :focus-visible {outline:2px solid var(--link-fg);outline-offset:2px}
+#header :focus-visible {outline-color:#b8fff1}
+.dashboard #content {width:min(100%,1480px);box-sizing:border-box;margin:0 auto;display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.8fr);gap:24px clamp(25px,4vw,70px);align-items:start}
+.dashboard #content>br.clear {display:none}
+.desk-hero {grid-column:1;grid-row:1;min-height:clamp(330px,36vw,520px);padding:clamp(25px,3vw,48px);background:#000 url("art/signal-garden-mobile.webp") center bottom/cover no-repeat;color:white}
+#content .desk-hero h1 {color:#eeeae0;font-size:1.12rem;letter-spacing:.07em;margin:0 0 18px;font-weight:500}
+.desk-hero em {font:italic clamp(3.4rem,5.8vw,6.7rem)/.91 "Instrument Serif",Georgia,serif;letter-spacing:-.04em}
+.dashboard #content-main,.dashboard #content-related {width:auto;float:none;min-width:0;margin:0}
+.desk-apps {grid-column:2;grid-row:1 / span 2;display:grid;gap:32px}
+.desk-app-title {margin:0 0 20px;font-size:1.5rem}.desk-app-title a,.desk-model:link,.desk-model:visited {color:var(--body-loud-color)}
+.desk-group {display:grid;grid-template-columns:minmax(100px,.5fr) minmax(0,1.5fr);border-top:1px solid var(--border-color);padding:12px 0}
+.desk-group h3 {margin:5px 12px 4px 0;color:var(--body-quiet-color);font-size:.95rem;font-weight:500}
+.desk-models {list-style:none;margin:0;padding:0}.desk-models:only-child {grid-column:1/-1}
+.desk-models li {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--hairline-color)}
+.desk-models li:last-child {border:0}.desk-model {font-size:.97rem;font-weight:550}.desk-model:hover {text-decoration:underline}
+.desk-add {font-size:.82rem;padding:3px 9px;border:1px solid var(--border-color);border-radius:20px}
+.dashboard #content-related {grid-column:1;grid-row:2;background:transparent;border-top:1px solid var(--border-color)}
+.dashboard #content-related .module {margin:0;padding:15px 0;background:transparent}
+.dashboard #content-related .module h2,.dashboard #content-related h3,.dashboard #content-related p,.dashboard #content-related .actionlist {padding-inline:0}
+#changelist-filter,.change-form fieldset.module,.submit-row,#changelist .results {border:1px solid var(--hairline-color);border-radius:5px;background:var(--glass-panel)}
+#nav-sidebar {background:var(--glass-panel);border-right-color:var(--border-color)}
+#nav-filter {background:var(--body-bg);color:var(--body-fg);padding:9px 12px;border-color:var(--border-color)}
+#toggle-nav-sidebar {background:var(--darkened-bg);color:var(--link-fg);border-color:var(--border-color)}
+#nav-sidebar .current-model {background:var(--selected-row)}
+#nav-sidebar .module caption {background:var(--primary);font-weight:600;letter-spacing:.02em}
+.module h2,.module caption,.inline-group h2,#changelist-filter h2 {font-size:.87rem;letter-spacing:.015em;text-transform:none}
+#changelist,.change-form fieldset.module {background:transparent}
+#changelist .results {overflow-x:auto}
+#changelist table {border:0}
+#changelist table tbody tr:nth-child(odd) {background:var(--glass-panel)}
+#changelist table tbody tr:nth-child(even) {background:var(--body-bg)}
+#changelist table tbody tr.selected {background:var(--selected-row)}
+#changelist table th,#changelist table td {padding:11px 8px}
+#changelist-filter {overflow:hidden;min-width:0}
+#changelist-filter h2 {margin:0}
+#toolbar,#changelist .actions,#changelist .paginator {
+  background:var(--glass-panel);border:1px solid var(--hairline-color);border-radius:10px;margin-bottom:8px;padding:10px 12px;color:var(--body-fg)
+}
+#toolbar,#changelist .actions,#changelist .paginator {box-sizing:border-box;max-width:100%}
+#changelist .paginator {margin-top:8px}
+input:not([type=checkbox]):not([type=radio]):not([type=image]),select,textarea {border-radius:7px}
+input:not([type=submit]):not([type=button]),textarea,select {accent-color:#3f807c}
+.button,input[type=submit],input[type=button],.submit-row input,.object-tools a:link,.object-tools a:visited,.submit-row a.deletelink {border-radius:24px}
+.object-tools a:link,.object-tools a:visited {text-transform:none;letter-spacing:0}
+.change-form fieldset.module {background:var(--glass-panel)}
+.change-form fieldset.module h2 {border-radius:14px 14px 0 0}
+.form-row {padding:13px 14px;border-bottom-color:var(--hairline-color)}
+.form-row:last-child {border-bottom:0}
+.submit-row {padding:14px}
+.login #container {border-radius:20px;border:1px solid var(--border-color);box-shadow:var(--desk-shadow);background:var(--glass-panel)}
+body.login {background:linear-gradient(95deg,#090908bb,#0b0b0a35),url("art/signal-garden.webp") center/cover fixed,#090909}
+.login #header {border-radius:18px 18px 0 0}
+.login #content {padding:20px 24px}
+@media(max-width:900px) {
+  .dashboard #content {grid-template-columns:minmax(200px,.8fr) minmax(0,1.5fr)}
+  #user-tools {font-size:.8rem}
+}
+@media(max-width:767px) {
+  #header {gap:12px;padding:13px 16px}#site-name a {font-size:1rem}
+  .dashboard #content {grid-template-columns:minmax(0,1fr)}
+  .desk-hero,.desk-apps,.dashboard #content-related {grid-column:auto;grid-row:auto}
+  .desk-hero {min-height:145px;background-image:url("art/signal-garden.webp");background-position:center 70%}
+  .desk-hero em {font-size:3rem}.desk-hero br {display:none}.desk-hero br:after {content:" "}
+  .desk-group {grid-template-columns:1fr}.desk-group h3 {margin:0 0 4px}
+  .dashboard #content-related {display:block}#changelist .results {max-width:100%}
+}

@@ -1,0 +1,4 @@
+    <p class="nav-title">工作空间</p>
+    <a class="rail-link {% if area == 'timeline' %}selected{% endif %}" href="{% url 'admin:index' %}" {% if area == 'timeline' %}aria-current="true"{% endif %}><i aria-hidden="true">◷</i>活动时间轴</a>
+    <a class="rail-link {% if area == 'finance' %}selected{% endif %}" href="{% url 'admin:expenses' %}" {% if area == 'finance' %}aria-current="true"{% endif %}><i aria-hidden="true">¥</i>财务与报销</a>
+    {% include "admin/direct_model_links.html" %}

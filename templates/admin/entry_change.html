@@ -1,0 +1,13 @@
+{% extends "admin/change_form.html" %}
+{% block after_field_sets %}{{ block.super }}
+  {% if original.results.exists %}<section class="module aligned"><h2>已有活动成果</h2>{% for item in original.results.all %}
+    <div class="form-row"><a href="{% url 'admin:club_projectresult_change' item.pk %}">{{ item.title }}</a> · {{ item.get_state_display }}</div>
+  {% endfor %}</section>{% endif %}
+  {% if original %}{% with uploaded=original.materials.all documents=original.archive_documents.all %}
+    {% if uploaded or documents %}<section class="module aligned"><h2>已上传的活动资料</h2>
+      {% for doc in uploaded %}<div class="form-row"><a href="{% url 'material' doc.pk %}">{{ doc.title }}</a></div>{% endfor %}
+      {% for doc in documents %}<div class="form-row"><a href="{% url 'archive_document' doc.pk %}">{{ doc.filename }}</a></div>{% endfor %}
+    </section>{% endif %}
+  {% endwith %}{% endif %}
+{% endblock %}
+{% block admin_change_form_document_ready %}{% endblock %}

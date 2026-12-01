@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}关于协会{% endblock %}
+{% block main %}
+<div class="wrap inner">
+  <header class="directory-head">
+    <div class="dir-art dir-project" aria-hidden="true"></div>
+    <div class="dir-copy">
+      <a class="crumb" href="/">协会首页 /</a>
+      <h1>电子科技大学人机智能协会</h1>
+      <em class="display-en" lang="en">About HMIA</em>
+    </div>
+  </header>
+  <p class="lead">围绕脑机接口与具身智能，把跨学科学习、工程实践和科研合作连接起来。</p>
+  <div class="listing aboutcards">
+    <article class="panel">
+      <img src="{% static 'art/eeg.webp' %}" alt="脑电采集帽">
+      <div class="pad"><h2>脑机接口</h2><p>从信号采集、预处理到解码与人机交互，通过公开数据复现和实验报告积累实践经验。</p></div>
+    </article>
+    <article class="panel">
+      <img src="{% static 'art/robot.webp' %}" alt="机器人实验台">
+      <div class="pad"><h2>具身智能</h2><p>通过感知、控制、机器人仿真与硬件调试，把算法带入真实的工程任务。</p></div>
+    </article>
+    <article class="panel">
+      <img src="{% static 'art/lab.webp' %}" alt="嵌入式开发板">
+      <div class="pad"><h2>开放合作</h2><p>协会与校内外课题组、企业开展合作，由社团管理员在活动广场统一发布实习、科研与竞赛信息。</p></div>
+    </article>
+  </div>
+  <section class="advisers" id="advisers" aria-labelledby="advisers-title">
+    <h2 id="advisers-title">协会指导老师</h2>
+    <div class="adviser-grid">
+      <article>
+        <img src="{% static 'art/advisers/cheng-hong.webp' %}" width="104" height="104" loading="lazy" alt="">
+        <h3>程洪</h3>
+        <p class="adviser-role">机械与电气工程学院院长</p>
+        <p>人机智能技术与系统教育部工程研究中心主任。团队研究脑机接口与外骨骼机器人，探索人机协作在康复训练中的应用。</p>
+        <a class="more" href="https://faculty.uestc.edu.cn/chenghong/zh_CN/index.htm" aria-label="程洪的电子科技大学教师主页">教师主页 ↗</a>
+      </article>
+      <article>
+        <img src="{% static 'art/advisers/yuan-qin.webp' %}" width="104" height="104" loading="lazy" alt="">
+        <h3>袁勤</h3>
+        <p class="adviser-role">生命科学与技术学院原党委书记</p>
+        <p>工学硕士，副教授、硕士生导师。曾负责学院人才工作，推动师资队伍建设，曾获全国优秀团干部称号。</p>
+        <a class="more" href="https://faculty.uestc.edu.cn/yuanqin/zh_CN/index.htm" aria-label="袁勤的电子科技大学教师主页">教师主页 ↗</a>
+      </article>
+      <article>
+        <img src="{% static 'art/advisers/mo-fan.webp' %}" width="104" height="104" loading="lazy" alt="">
+        <h3>莫凡</h3>
+        <p class="adviser-role">机械与电气工程学院教授</p>
+        <p>博士生导师，电子科技大学机器人研究中心副主任。研究工业人工智能与具身智能，探索机器人学习技术在智能制造中的应用。</p>
+        <a class="more" href="https://faculty.uestc.edu.cn/mofan/zh_CN/index.htm" aria-label="莫凡的电子科技大学教师主页">教师主页 ↗</a>
+      </article>
+    </div>
+  </section>
+  <div class="actions">{% if not user.is_authenticated %}<a class="btn primary" href="/register/">注册成为社员</a>{% endif %}<a class="btn soft" href="/activities/">浏览活动广场</a></div>
+  {% include "about_contact.html" %}
+</div>
+{% endblock %}

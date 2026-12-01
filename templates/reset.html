@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}找回密码{% endblock %}{% block main %}<section class="formwrap panel pad"><h1>重设密码</h1>{% if validlink == False %}<p>该链接已失效。</p><a href="/password/">重新申请</a>{% else %}<form class="stack" method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary">继续</button></form>{% endif %}</section>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ record.entry.title }} · 参与人空间{% endblock %}
+{% block main %}<section class="wrap inner"><a href="{% url 'me' %}" class="crumb">← 我的工作台</a><h1>{{ record.entry.title }}</h1>
+<div class="detailgrid"><div class="panel pad"><h2>提交我的活动内容</h2><form method="post" enctype="multipart/form-data" class="stack">{% csrf_token %}{{ form.as_p }}<button class="btn primary">提交审核</button></form></div>
+<aside><section class="panel pad"><h2>活动资料</h2>{% for doc in materials %}<p><a href="{% url 'material' doc.pk %}">{{ doc.title }}</a></p>{% empty %}<p>暂无活动资料。</p>{% endfor %}</section>
+<section class="panel pad"><h2>我的提交</h2>{% for item in items %}<article class="record"><strong>{{ item.title }}</strong> · {{ item.get_state_display }}{% include "contribution_body.html" %}{% if item.note %}<p>审核意见 · {{ item.note }}</p>{% endif %}</article>{% empty %}<p>暂无提交。</p>{% endfor %}</section></aside></div></section>{% endblock %}

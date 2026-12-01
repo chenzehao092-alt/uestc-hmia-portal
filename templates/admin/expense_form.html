@@ -1,0 +1,7 @@
+{% extends "admin/operations_base.html" %}
+{% block workspace %}
+<header class="ops-hero"><div><a class="back" href="{% url 'admin:expenses' %}">← 财务与报销</a><h1>新建财务单据</h1><p>选择关联活动，或留空计入协会公共经费。</p></div></header>
+<form class="ops-panel money-form" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.name == 'receipt' %}<small>支持 PDF、PNG 或 JPEG，最大 8 MB。</small>{% endif %}</div>{% endfor %}
+<footer><button>登记单据</button><a href="{% url 'admin:expenses' %}">取消</a></footer></form>
+{% endblock %}
