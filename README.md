@@ -4,7 +4,7 @@ Django 网站包含协会门户、会员档案、活动报名与候补、培训�
 
 ## 社员本地部署
 
-先用获邀的 GitHub 账号接受私有仓库邀请，再克隆项目。Windows 需要 Git 和 uv。macOS 与 Linux 也可用 Python 3.12。
+仓库已公开，任何人都可以直接克隆。Windows 需要 Git 和 uv。macOS 与 Linux 也可用 Python 3.12。
 
 ```sh
 git clone https://github.com/chenzehao092-alt/uestc-hmia-portal.git
