@@ -17,6 +17,7 @@
   <button class="motion-toggle" type="button" aria-label="暂停背景动效" aria-pressed="false" hidden><i></i></button>
 </section>
 <div class="wrap">
+  {% include 'advisers.html' %}
   {% for group, english in [('activities','Field Notes'), ('projects','Projects')] %}
   <section class="chapter" id="{{ group }}">
     <header class="section-head"><h2>{{ nav[group] }} <em>{{ english }}</em></h2><a href="{{ base }}{{ group }}/">查看全部 ↗</a></header>
