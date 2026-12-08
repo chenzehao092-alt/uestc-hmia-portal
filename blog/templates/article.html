@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block main %}
+<article class="story wrap">
+  <header>
+    <a class="back" href="{{ base }}{{ section }}/">← {{ nav[section] }}</a>
+    <h1>{{ item.title }}</h1>
+    <div class="meta">{{ item.author }} <span>·</span> {{ item.period }} <span>·</span> {{ item.track }}</div>
+  </header>
+  {% if item.cover %}<img class="banner" src="{{ base }}assets/{{ item.cover }}" alt="">{% endif %}
+  <div class="prose">{{ item.body|safe }}
+    {% if item.related %}<aside><h2>相关成果</h2>
+      {% for number in item.related %}{% set result=results[number-1] %}<a href="{{ base }}{{ result.url }}">{{ result.title }} ↗</a>{% endfor %}
+    </aside>{% endif %}
+    {% if item.sources %}<aside><h2>资料出处</h2>{% for source in item.sources %}<p>{{ source }}</p>{% endfor %}</aside>{% endif %}
+    <a class="edit" href="{{ repo }}/edit/main/{{ item.file }}">在 GitHub 上编辑 ↗</a>
+  </div>
+  {% if following.url != item.url %}<a class="following" href="{{ base }}{{ following.url }}"><small>下一篇</small>{{ following.title }} →</a>{% endif %}
+</article>
+{% endblock %}

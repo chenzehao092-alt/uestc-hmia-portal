@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="wrap about">
+  <header class="page-title"><h1>电子科技大学人机智能协会<em>About HMIA</em></h1></header>
+  <p class="lead">在成都，我们一起做脑机接口和具身智能实验。有人复刻脑电采集硬件，有人给灵巧手设计关节，也有人把机器人每天遇到的故障写成测试记录。</p>
+  <div class="areas">
+    <article><img src="{{ base }}assets/art/eeg.webp" alt="脑电采集帽"><h2>脑机接口</h2><p>从采集一段信号开始，学习处理脑电数据、复现实验和设计自己的实验范式。</p></article>
+    <article><img src="{{ base }}assets/art/robot.webp" alt="实验台上的机械臂"><h2>具身智能</h2><p>围绕机器人感知、控制、软件仿真和硬件调试，研究怎样把算法带到实验台上。</p></article>
+    <article><img src="{{ base }}assets/art/lab.webp" alt="嵌入式开发板"><h2>开放合作</h2><p>与校内外课题组和企业一起组织讲座、研学、科研和实习。社员会把过程中遇到的问题写进手记。</p></article>
+  </div>
+  <section class="chapter" id="advisers">
+    <header class="section-head"><h2>协会指导老师 <em>Advisers</em></h2></header>
+    <div class="people">
+    {% for name,slug,id,role,bio in [
+      ('程洪','cheng-hong','chenghong','机械与电气工程学院院长','人机智能技术与系统教育部工程研究中心主任。团队研究脑机接口与外骨骼机器人，探索人机协作在康复训练中的应用。'),
+      ('袁勤','yuan-qin','yuanqin','生命科学与技术学院原党委书记','工学硕士，副教授、硕士生导师。曾负责学院人才工作，推动师资队伍建设，曾获全国优秀团干部称号。'),
+      ('莫凡','mo-fan','mofan','机械与电气工程学院教授','博士生导师，电子科技大学机器人研究中心副主任。研究工业人工智能与具身智能，探索机器人学习技术在智能制造中的应用。')] %}
+      <article class="reveal"><img src="{{ base }}assets/art/advisers/{{ slug }}.webp" alt="{{ name }}" loading="lazy"><h3>{{ name }}</h3><strong>{{ role }}</strong><p>{{ bio }}</p><a href="https://faculty.uestc.edu.cn/{{ id }}/zh_CN/index.htm">教师主页 ↗</a></article>
+    {% endfor %}
+    </div>
+  </section>
+  <section class="chapter"><header class="section-head"><h2>联系与投稿 <em>Contact</em></h2></header>
+    <p>想讨论一篇文章、提出活动建议，或分享你的实验记录？</p>
+    <a href="{{ repo }}/issues/new">给协会留言 ↗</a>　<a href="{{ repo }}/blob/main/CONTRIBUTING.md">查看投稿指南 ↗</a>
+  </section>
+</div>
+{% endblock %}

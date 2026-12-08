@@ -1,5 +1,23 @@
 # 电子科技大学人机智能协会
 
+**[访问协会博客](https://chenzehao092-alt.github.io/uestc-hmia-portal/) · [社员投稿指南](CONTRIBUTING.md) · [自动发布记录](https://github.com/chenzehao092-alt/uestc-hmia-portal/actions/workflows/pages.yml)**
+
+线上网站由 GitHub Pages 托管。手记在 `blog/posts/`，活动记录在 `blog/activities/`，成果使用 `club/data/public_catalog.json` 里的公开内容。合并到 `main` 后，GitHub Actions 自动生成静态页面并部署。站点使用本地字体、图片和视频。
+
+## 本地预览博客
+
+在仓库根目录运行以下命令，打开 [本地预览](http://127.0.0.1:8000/)。修改文章或模板后重新运行第一条命令，刷新浏览器。
+
+```sh
+uv run --with-requirements blog/requirements.txt python blog/build.py --local
+python -m http.server 8000 --bind 127.0.0.1 --directory _site
+```
+
+---
+
+<details>
+<summary>历史版本 · Django 社团管理系统与独立部署说明</summary>
+
 Django 网站包含协会门户、会员档案、活动报名与候补、培训作业与成绩、活动时间轴、申请授权与评审、项目成员与里程碑、财务登记、操作日志及换届清单。
 
 ## 社员本地部署
@@ -78,3 +96,5 @@ git switch -c feature/my-change
 ## 校验
 
 执行 `python manage.py check` 与 `python manage.py test club`。本机预览采用 SQLite。正式部署使用 PostgreSQL，无需在 Windows 安装数据库服务。
+
+</details>

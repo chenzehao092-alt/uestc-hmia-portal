@@ -7,6 +7,7 @@ staticfiles/
 .env.*
 !.env.example
 .ruff_cache/
+_site/
 *.sqlite3*
 *.zip
 *.tar
