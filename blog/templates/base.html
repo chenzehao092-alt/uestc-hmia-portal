@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080907">
   <title>{{ title }}{% if section %} · 电子科技大学人机智能协会{% endif %}</title>
-  <meta name="description" content="{{ item.summary if item is defined else '电子科技大学人机智能协会的手记、活动和项目。我们在成都，一起做脑机接口与具身智能实验。' }}">
+  <meta name="description" content="{{ item.summary if item is defined else '电子科技大学人机智能协会的活动记录和项目成果。我们在成都，一起做脑机接口与具身智能实验。' }}">
   <link rel="icon" href="{{ base }}assets/association-emblem.png">
   <link rel="preload" href="{{ base }}assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="{{ base }}assets/journal.css">
@@ -19,14 +19,14 @@
     <div class="menu">
       <nav id="nav">{% for key, label in nav.items() %}<a href="{{ base }}{{ key ~ '/' if key else '' }}" {% if section == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
       <button id="find" aria-label="搜索本站"><span class="lens"></span></button>
-      <a class="write" href="{{ repo }}/blob/main/CONTRIBUTING.md">写文章 <span>↗</span></a>
+      <a class="write" href="{{ repo }}/blob/main/CONTRIBUTING.md">投稿指南 <span>↗</span></a>
       <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="展开导航"><i></i><i></i></button>
     </div>
   </header>
   <main id="main">{% block main %}{% endblock %}</main>
   <footer class="wrap"><a class="footmark" href="{{ base }}"><img src="{{ base }}assets/association-emblem.png" width="32" alt="">电子科技大学人机智能协会</a><div><a href="{{ base }}about/">关于协会</a><a href="{{ repo }}">GitHub ↗</a><a href="#main">回到顶部 ↑</a></div></footer>
   <dialog id="search" aria-label="搜索本站">
-    <form method="dialog"><input type="search" id="query" aria-label="关键词" placeholder="搜索文章、活动、项目或作者" autocomplete="off"><button aria-label="关闭搜索">×</button></form>
+    <form method="dialog"><input type="search" id="query" aria-label="关键词" placeholder="搜索活动、项目或作者" autocomplete="off"><button aria-label="关闭搜索">×</button></form>
     <div id="matches" aria-live="polite"></div>
   </dialog>
 </body>

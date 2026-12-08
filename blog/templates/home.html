@@ -11,26 +11,14 @@
   <div class="intro">
     <p class="signature">电子科技大学人机智能协会</p>
     <h1 lang="en">Where Minds<br>Meet Machines</h1>
-    <p class="sub">脑机接口与具身智能的实验、见闻和手记</p>
-    <a class="read" href="#journal">阅读手记 <span>↓</span></a>
+    <p class="sub">脑机接口与具身智能的研究与实践</p>
+    <a class="read" href="#activities">浏览活动 <span>↓</span></a>
   </div>
   <button class="motion-toggle" type="button" aria-label="暂停背景动效" aria-pressed="false" hidden><i></i></button>
 </section>
 <div class="wrap">
-  <section class="chapter" id="journal">
-    <header class="section-head"><h2>协会手记 <em>Journal</em></h2><a href="{{ base }}posts/">所有手记 ↗</a></header>
-    <div class="features">
-    {% for post in groups.posts[:3] %}
-      <a class="feature reveal" href="{{ base }}{{ post.url }}">
-        <div class="photo"><img loading="lazy" src="{{ base }}assets/{{ post.cover or 'art/eeg.webp' }}" alt=""></div>
-        <div class="copy"><p class="meta">{{ post.track }} <span>·</span> {{ post.period }}</p>
-        <h3>{{ post.title }}</h3><p>{{ post.summary }}</p><span class="by">{{ post.author }} &nbsp; ↗</span></div>
-      </a>
-    {% endfor %}
-    </div>
-  </section>
   {% for group, english in [('activities','Field Notes'), ('projects','Projects')] %}
-  <section class="chapter">
+  <section class="chapter" id="{{ group }}">
     <header class="section-head"><h2>{{ nav[group] }} <em>{{ english }}</em></h2><a href="{{ base }}{{ group }}/">查看全部 ↗</a></header>
     {% for row in groups[group][:4] %}{% include 'row.html' %}{% endfor %}
   </section>

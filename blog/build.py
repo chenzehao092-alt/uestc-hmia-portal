@@ -17,7 +17,7 @@ BLOG = Path(__file__).resolve().parent
 ROOT = BLOG.parent
 BASE = "/" if "--local" in sys.argv else "/uestc-hmia-portal/"
 REPO = "https://github.com/chenzehao092-alt/uestc-hmia-portal"
-NAV = {"": "首页", "posts": "协会手记", "activities": "活动记录", "projects": "项目成果", "about": "关于协会"}
+NAV = {"": "首页", "activities": "活动记录", "projects": "项目成果", "about": "关于协会"}
 TRACKS = {"bci": "脑机接口", "robot": "具身智能", "general": "协会动态"}
 env = Environment(loader=FileSystemLoader(BLOG / "templates"), autoescape=True, undefined=StrictUndefined)
 env.globals.update(base=BASE, repo=REPO, nav=NAV)
@@ -102,7 +102,7 @@ def build(out):
             shutil.copy2(path, assets / path.name)
 
     results = projects()
-    groups = {"posts": articles("posts"), "activities": articles("activities"),
+    groups = {"activities": articles("activities"),
               "projects": sorted(results, key=lambda x: x["sort"], reverse=True)}
     env.globals.update(groups=groups, results=results)
 
