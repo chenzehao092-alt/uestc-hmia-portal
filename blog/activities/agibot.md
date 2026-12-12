@@ -5,7 +5,8 @@ period: 2026年8月
 author: 智元实习实践小组
 track: robot
 summary: 九位同学的工作分布在灵巧手、数据采集、端侧交互、模型推理和整机测试等环节。
-cover: art/robot.webp
+cover: robot-workcell.webp
+cover_alt: 机械臂在工位上操作零件
 ---
 
 同一台机器人，放在不同岗位的同学面前，会变成完全不同的问题。软件团队关心一段行为能不能重放，硬件团队要确认一个接口装上之后，手指还有多少活动空间。

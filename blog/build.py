@@ -46,6 +46,7 @@ def articles(folder):
             title=meta["title"], author=meta["author"], summary=meta["summary"],
             period=meta.get("period", f"{day.year}年{day.month}月{day.day}日"),
             sort=day, track=TRACKS[meta["track"]], cover=meta.get("cover", ""),
+            cover_alt=meta.get("cover_alt", ""),
             url=f"{folder}/{path.stem}/", file=path.relative_to(ROOT).as_posix(),
             body=markdown.markdown(body, extensions=["extra", "sane_lists"], tab_length=4),
         ))
@@ -88,8 +89,7 @@ def build(out):
     assets = out / "assets"
     assets.mkdir()
     versions = {}
-    shutil.copytree(ROOT / "static" / "art", assets / "art",
-                    ignore=shutil.ignore_patterns("garden-loop*.mp4"))
+    shutil.copytree(ROOT / "static" / "art" / "advisers", assets / "art" / "advisers")
     shutil.copytree(ROOT / "static" / "fonts", assets / "fonts")
     shutil.copy2(ROOT / "static" / "association-emblem.png", assets)
     for name in ("journal.css", "journal.js"):
