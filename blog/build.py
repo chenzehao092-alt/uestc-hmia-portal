@@ -4,6 +4,7 @@ import re
 import shutil
 import sys
 from datetime import date
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -47,25 +48,20 @@ def articles(folder):
             sort=day, track=TRACKS[meta["track"]], cover=meta.get("cover", ""),
             url=f"{folder}/{path.stem}/", file=path.relative_to(ROOT).as_posix(),
             body=markdown.markdown(body, extensions=["extra", "sane_lists"], tab_length=4),
-            related=meta.get("projects", []), sources=[],
         ))
     return sorted(items, key=lambda x: x["sort"], reverse=True)
 
 
-def projects():
-    catalog = json.loads((ROOT / "club/data/public_catalog.json").read_text(encoding="utf-8"))
-    results = []
-    for n, row in enumerate(catalog["results"], 1):
-        period = row["recorded_period"]
-        numbers = [int(x) for x in re.findall(r"\d+", period)]
-        start = date(*numbers[:2], numbers[-1] if len(numbers) > 2 else 1)
-        results.append(dict(
-            title=row["title"], author=row["credit"], period=period, sort=start,
-            track=TRACKS[row["track"]], url=f"projects/{n}/", file="club/data/public_catalog.json",
-            summary=row["description"].split("。")[0] + "。", sources=row["citations"],
-            body=markdown.markdown(row["description"]), cover="", related=[],
-        ))
-    return results
+def member_results():
+    records = json.loads((BLOG / "member-results.json").read_text(encoding="utf-8"))
+    names = set()
+    for member in records:
+        name = member["name"].strip()
+        if not name or name in names or not member["summary"].strip():
+            raise ValueError(f"成员姓名重复或成果为空：{name}")
+        member.update(name=name, track=TRACKS[member["track"]])
+        names.add(name)
+    return records
 
 
 class CheckLinks(HTMLParser):
@@ -91,20 +87,29 @@ class CheckLinks(HTMLParser):
 def build(out):
     assets = out / "assets"
     assets.mkdir()
-    for name in ("art", "fonts"):
-        shutil.copytree(ROOT / "static" / name, assets / name)
-    for name in ("association-emblem.png", "neural-flow.js"):
-        shutil.copy2(ROOT / "static" / name, assets)
+    versions = {}
+    shutil.copytree(ROOT / "static" / "art", assets / "art",
+                    ignore=shutil.ignore_patterns("garden-loop*.mp4"))
+    shutil.copytree(ROOT / "static" / "fonts", assets / "fonts")
+    shutil.copy2(ROOT / "static" / "association-emblem.png", assets)
     for name in ("journal.css", "journal.js"):
-        shutil.copy2(BLOG / name, assets)
+        content = (BLOG / name).read_bytes()
+        (assets / name).write_bytes(content)
+        versions[name] = sha256(content).hexdigest()[:12]
     for path in (BLOG / "images").glob("*"):
         if path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"}:
             shutil.copy2(path, assets / path.name)
 
-    results = projects()
-    groups = {"activities": articles("activities"),
-              "projects": sorted(results, key=lambda x: x["sort"], reverse=True)}
-    env.globals.update(groups=groups, results=results)
+    activities = articles("activities")
+    members = member_results()
+    index = [dict(title=m["name"], author="", track=m["track"], summary=m["summary"],
+                  kind=NAV["projects"]) for m in members]
+    index += [{k: item[k] for k in ("title", "author", "track", "url", "summary")}
+              | {"kind": NAV["activities"]} for item in activities]
+    search_data = json.dumps(index, ensure_ascii=False).encode("utf-8")
+    (out / "search.json").write_bytes(search_data)
+    versions["search.json"] = sha256(search_data).hexdigest()[:12]
+    env.globals.update(activities=activities, members=members, versions=versions)
 
     def write(url, template, title, **context):
         target = out / url / "index.html"
@@ -114,20 +119,16 @@ def build(out):
 
     write("", "home.html", "电子科技大学人机智能协会")
     write("about/", "about.html", NAV["about"])
-    index = []
-    for group, items in groups.items():
-        write(group + "/", "list.html", NAV[group], items=items)
-        for i, item in enumerate(items):
-            if any(n < 1 or n > len(results) for n in item["related"]):
-                raise ValueError(f"{item['title']} 关联的成果编号有误")
-            write(item["url"], "article.html", item["title"], item=item, following=items[(i+1) % len(items)])
-            index.append({k: item[k] for k in ("title", "author", "track", "url", "summary")} | {"kind": NAV[group]})
-    (out / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    write("activities/", "list.html", NAV["activities"])
+    write("projects/", "projects.html", NAV["projects"])
+    for i, item in enumerate(activities):
+        following = activities[i + 1] if i + 1 < len(activities) else None
+        write(item["url"], "article.html", item["title"], item=item, following=following)
     checker = CheckLinks(out)
     for page in out.rglob("*.html"):
         checker.page = page
         checker.feed(page.read_text(encoding="utf-8"))
-    print(" · ".join(f"{NAV[key]} {len(items)}" for key, items in groups.items()))
+    print(f"Built {len(activities)} activities and {len(members)} member results.")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 **[访问协会博客](https://chenzehao092-alt.github.io/uestc-hmia-portal/) · [社员投稿指南](CONTRIBUTING.md) · [自动发布记录](https://github.com/chenzehao092-alt/uestc-hmia-portal/actions/workflows/pages.yml)**
 
-线上网站由 GitHub Pages 托管。活动记录在 `blog/activities/`，成果使用 `club/data/public_catalog.json` 里的公开内容。合并到 `main` 后，GitHub Actions 自动生成静态页面并部署。站点使用本地字体、图片和视频。
+线上网站由 GitHub Pages 托管。活动记录在 `blog/activities/`，成员成果在 `blog/member-results.json`。合并到 `main` 后，GitHub Actions 自动生成静态页面并部署。
 
 ## 本地预览博客
 

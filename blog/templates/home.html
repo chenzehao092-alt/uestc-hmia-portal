@@ -1,28 +1,36 @@
 {% extends 'base.html' %}
-{% block head %}<script defer src="{{ base }}assets/neural-flow.js"></script>{% endblock %}
 {% block main %}
-<section class="stage" aria-label="协会首页">
-  <picture class="scenery">
-    <source media="(max-width:650px)" srcset="{{ base }}assets/art/signal-garden-mobile.webp">
-    <img src="{{ base }}assets/art/signal-garden.webp" fetchpriority="high" alt="">
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero-image">
+    <img src="{{ base }}assets/art/hero.webp" width="1700" height="708" fetchpriority="high" alt="机械臂末端夹爪">
   </picture>
-  <video class="garden-motion" aria-hidden="true" tabindex="-1" muted playsinline loop preload="none"
-    data-desktop="{{ base }}assets/art/garden-loop.mp4" data-mobile="{{ base }}assets/art/garden-loop-mobile.mp4"></video>
-  <div class="intro">
-    <p class="signature">电子科技大学人机智能协会</p>
-    <h1 lang="en">Where Minds<br>Meet Machines</h1>
-    <p class="sub">脑机接口与具身智能的研究与实践</p>
-    <a class="read" href="#activities">浏览活动 <span>↓</span></a>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1 id="hero-title"><span>电子科技大学</span>人机智能协会</h1>
+      <p>脑机接口与具身智能</p>
+      <a class="button" href="{{ base }}activities/">浏览活动 <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
-  <button class="motion-toggle" type="button" aria-label="暂停背景动效" aria-pressed="false" hidden><i></i></button>
 </section>
-<div class="wrap">
-  {% for group, english in [('activities','Field Notes'), ('projects','Projects')] %}
-  <section class="chapter" id="{{ group }}">
-    <header class="section-head"><h2>{{ nav[group] }} <em>{{ english }}</em></h2><a href="{{ base }}{{ group }}/">查看全部 ↗</a></header>
-    {% for row in groups[group][:4] %}{% include 'row.html' %}{% endfor %}
-  </section>
-  {% endfor %}
-  {% include 'advisers.html' %}
-</div>
+<section class="chapter wrap" id="activities" aria-labelledby="activities-heading">
+  <header class="section-head"><h2 id="activities-heading">活动记录</h2><a class="text-link" href="{{ base }}activities/">全部活动 <span aria-hidden="true">↗</span></a></header>
+  {% if activities %}
+  <div class="activities-grid">
+    {% set row = activities[0] %}{% include 'lead-activity.html' %}
+    <ul class="activity-list">
+      {% for row in activities[1:4] %}{% include 'row.html' %}{% endfor %}
+    </ul>
+  </div>
+  {% else %}
+  <p>暂无活动记录。</p>
+  {% endif %}
+</section>
+<section class="chapter results-band" id="projects" aria-labelledby="projects-heading">
+  <div class="wrap">
+    <header class="section-head"><h2 id="projects-heading">项目成果</h2><a class="text-link" href="{{ base }}projects/">全部成员 <span aria-hidden="true">↗</span></a></header>
+    {% set roster = members[:4] %}
+    {% include 'member-rows.html' %}
+  </div>
+</section>
+<div class="wrap">{% include 'advisers.html' %}</div>
 {% endblock %}

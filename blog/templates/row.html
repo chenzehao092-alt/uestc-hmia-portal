@@ -1,5 +1,7 @@
-<a class="row reveal" href="{{ base }}{{ row.url }}" data-track="{{ row.track }}">
-  <span class="date">{{ row.period }}</span>
-  <div><h3>{{ row.title }}</h3><p>{{ row.author if group == 'projects' else row.summary }}</p></div>
-  <span class="subject">{{ row.track }}</span><span class="arrow" aria-hidden="true">↗</span>
-</a>
+<li class="activity-row" data-track="{{ row.track }}">
+  <a href="{{ base }}{{ row.url }}">
+    <span class="activity-meta"><time datetime="{{ row.sort.isoformat() }}">{{ row.period }}</time><span>{{ row.track }}</span></span>
+    <h3>{{ row.title }}</h3>
+    <span class="row-arrow" aria-hidden="true">↗</span>
+  </a>
+</li>

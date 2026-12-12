@@ -2,32 +2,57 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080907">
-  <title>{{ title }}{% if section %} · 电子科技大学人机智能协会{% endif %}</title>
-  <meta name="description" content="{{ item.summary if item is defined else '电子科技大学人机智能协会的活动记录和项目成果。我们在成都，一起做脑机接口与具身智能实验。' }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>{{ title }}{% if section %} · 人机智能协会{% endif %}</title>
+  <meta name="description" content="{{ item.summary if item is defined else '电子科技大学人机智能协会。浏览协会活动、成员成果与指导老师。' }}">
   <link rel="icon" href="{{ base }}assets/association-emblem.png">
-  <link rel="preload" href="{{ base }}assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="{{ base }}assets/journal.css">
-  <script src="{{ base }}assets/journal.js" defer></script>
-  {% block head %}{% endblock %}
+  <link rel="preload" href="{{ base }}assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{{ base }}assets/journal.css?v={{ versions['journal.css'] }}">
+  <script src="{{ base }}assets/journal.js?v={{ versions['journal.js'] }}" defer></script>
 </head>
-<body data-root="{{ base }}" class="{{ 'inside' if section else 'front' }}">
+<body data-root="{{ base }}" data-search-url="{{ base }}search.json?v={{ versions['search.json'] }}">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="mast wrap">
-    <a href="{{ base }}" class="brand" aria-label="协会首页"><img src="{{ base }}assets/association-emblem.png" width="44" height="44" alt="">HMIA</a>
-    <div class="menu">
-      <nav id="nav">{% for key, label in nav.items() %}<a href="{{ base }}{{ key ~ '/' if key else '' }}" {% if section == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
-      <button id="find" aria-label="搜索本站"><span class="lens"></span></button>
-      <a class="write" href="{{ repo }}/blob/main/CONTRIBUTING.md">投稿指南 <span>↗</span></a>
-      <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="展开导航"><i></i><i></i></button>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="{{ base }}" class="brand" aria-label="协会首页">
+        <img src="{{ base }}assets/association-emblem.png" width="44" height="44" alt="">
+        <span><b lang="en" translate="no">HMIA</b><small>人机智能协会</small></span>
+      </a>
+      <nav id="nav" aria-label="网站导航">
+        {% for key, label in nav.items() %}
+        <a href="{{ base }}{{ key ~ '/' if key else '' }}"{% if section == key %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="actions">
+        <button type="button" id="find" class="icon-button" aria-label="搜索本站" aria-haspopup="dialog"><span class="lens" aria-hidden="true"></span></button>
+        <button type="button" id="hamburger" class="icon-button" aria-controls="nav" aria-expanded="false" aria-label="展开导航"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+      </div>
     </div>
   </header>
   <main id="main">{% block main %}{% endblock %}</main>
-  <footer class="wrap"><a class="footmark" href="{{ base }}"><img src="{{ base }}assets/association-emblem.png" width="32" alt="">电子科技大学人机智能协会</a><div><a href="{{ base }}about/">关于协会</a><a href="{{ repo }}">GitHub ↗</a><a href="#main">回到顶部 ↑</a></div></footer>
-  <dialog id="search" aria-label="搜索本站">
-    <form method="dialog"><input type="search" id="query" aria-label="关键词" placeholder="搜索活动、项目或作者" autocomplete="off"><button aria-label="关闭搜索">×</button></form>
-    <div id="matches" aria-live="polite"></div>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a href="{{ base }}" class="footmark"><img src="{{ base }}assets/association-emblem.png" width="40" height="40" alt="">电子科技大学人机智能协会</a>
+      <div class="footer-links">
+        <a href="{{ repo }}/blob/main/CONTRIBUTING.md">活动投稿 <span aria-hidden="true">↗</span></a>
+        <a href="{{ repo }}">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="dialog-panel">
+      <div class="dialog-head">
+        <h2 id="search-title">搜索本站</h2>
+        <form method="dialog"><button class="icon-button close" aria-label="关闭搜索" type="submit"></button></form>
+      </div>
+      <form class="search-form" role="search">
+        <label for="query" class="sr-only">关键词</label>
+        <input type="search" id="query" name="q" placeholder="活动名称、成员姓名…" autocomplete="off">
+      </form>
+      <div id="matches" aria-live="polite"></div>
+    </div>
   </dialog>
 </body>
 </html>

@@ -9,12 +9,12 @@
       ('袁勤','yuan-qin','yuanqin','生命科学与技术学院原党委书记','工学硕士，副教授、硕士生导师。曾负责学院人才工作，推动师资队伍建设，曾获全国优秀团干部称号。'),
       ('程洪','cheng-hong','chenghong','机械与电气工程学院院长','人机智能技术与系统教育部工程研究中心主任。团队研究脑机接口与外骨骼机器人，探索人机协作在康复训练中的应用。'),
       ('莫凡','mo-fan','mofan','机械与电气工程学院教授','博士生导师，电子科技大学机器人研究中心副主任。研究工业人工智能与具身智能，探索机器人学习技术在智能制造中的应用。')] %}
-    <article class="reveal">
+    <article>
       <img src="{{ base }}assets/art/advisers/{{ slug }}.webp" alt="{{ name }}" loading="lazy" width="112" height="112">
       <{{ name_heading }} class="adviser-name">{{ name }}</{{ name_heading }}>
       <strong>{{ role }}</strong>
       <p>{{ bio }}</p>
-      <a href="https://faculty.uestc.edu.cn/{{ id }}/zh_CN/index.htm" aria-label="{{ name }}的教师主页">教师主页 ↗</a>
+      <a href="https://faculty.uestc.edu.cn/{{ id }}/zh_CN/index.htm" aria-label="{{ name }}的教师主页">教师主页 <span aria-hidden="true">&nbsp;↗</span></a>
     </article>
     {% endfor %}
   </div>

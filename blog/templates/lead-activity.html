@@ -1,0 +1,8 @@
+<article class="lead-activity">
+  <a href="{{ base }}{{ row.url }}">
+    <span class="activity-photo"><img src="{{ base }}assets/{{ row.cover or 'art/lab.webp' }}" width="850" height="478" loading="lazy" alt=""></span>
+    <span class="activity-meta"><time datetime="{{ row.sort.isoformat() }}">{{ row.period }}</time><span>{{ row.track }}</span></span>
+    <h3>{{ row.title }}</h3>
+    <p>{{ row.summary }}</p>
+  </a>
+</article>

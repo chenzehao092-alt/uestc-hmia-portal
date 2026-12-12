@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="wrap inner-page">
+  <header class="page-head"><h1>项目成果</h1><p lang="en">Member work</p></header>
+  {% set items = members %}
+  {% include 'filters.html' %}
+  {% set roster = members %}
+  {% include 'member-rows.html' %}
+</div>
+{% endblock %}

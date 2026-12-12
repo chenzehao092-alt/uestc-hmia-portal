@@ -1,0 +1,8 @@
+<ul class="member-list">
+  {% for member in roster %}
+  <li class="member-row" data-track="{{ member.track }}">
+    <strong class="member-name">{{ member.name }}</strong>
+    <p>{{ member.summary }}</p>
+  </li>
+  {% endfor %}
+</ul>

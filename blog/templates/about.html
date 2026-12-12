@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
 {% block main %}
-<div class="wrap about">
+<div class="wrap inner-page">
   {% include 'advisers.html' %}
-  <section class="chapter"><header class="section-head"><h2>联系与投稿 <em>Contact</em></h2></header>
-    <p>想提出活动建议，或分享你的项目成果？</p>
-    <a href="{{ repo }}/issues/new">给协会留言 ↗</a>　<a href="{{ repo }}/blob/main/CONTRIBUTING.md">查看投稿指南 ↗</a>
+  <section class="contact">
+    <h2>联系协会</h2>
+    <a class="text-link" href="{{ repo }}/issues/new">给协会留言 <span aria-hidden="true">↗</span></a>
   </section>
 </div>
 {% endblock %}

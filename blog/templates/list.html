@@ -1,12 +1,11 @@
 {% extends 'base.html' %}
 {% block main %}
-<div class="wrap">
-  <header class="section-head page-title"><h1>{{ title }} <em>{{ {'projects':'Projects','activities':'Field Notes'}[section] }}</em></h1></header>
-  <div class="filters" aria-label="按研究方向筛选">
-    <button aria-pressed="true" data-filter="">全部 <small>{{ items|length }}</small></button>
-    {% for track in items|map(attribute='track')|unique %}<button aria-pressed="false" data-filter="{{ track }}">{{ track }}</button>{% endfor %}
-  </div>
-  {% set group = section %}
-  {% for row in items %}{% include 'row.html' %}{% endfor %}
+<div class="wrap inner-page">
+  <header class="page-head"><h1>活动记录</h1><p lang="en">Activities</p></header>
+  {% set items = activities %}
+  {% include 'filters.html' %}
+  <ul class="activity-list activity-archive">
+    {% for row in activities %}{% include 'row.html' %}{% endfor %}
+  </ul>
 </div>
 {% endblock %}
