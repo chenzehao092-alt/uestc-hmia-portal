@@ -2,8 +2,14 @@
   {% for member in roster %}
   <li class="member-row" data-track="{{ member.track }}">
     <strong class="member-name">{{ member.name }}</strong>
-    <span>{{ member.track }}</span>
-    <p>{{ member.summary }}</p>
+    <span class="member-track">{{ member.track }}</span>
+    <div class="member-work">
+      <p>{{ member.summary }}</p>
+      <p class="member-meta">
+        <span><span class="sr-only">记录日期 </span>{{ member.get('period') or '日期未记录' }}</span>
+        <span><span class="sr-only">相关地点 </span>{{ member.get('place') or '地点未记录' }}</span>
+      </p>
+    </div>
   </li>
   {% endfor %}
 </ul>

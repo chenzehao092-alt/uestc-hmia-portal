@@ -25,7 +25,7 @@ summary: 用一两句话介绍这次活动的主题和收获。
 
 - `track` 可选 `bci`（脑机接口）、`robot`（具身智能）、`general`（协会动态）。只知道月份时，可写 `date: 2026-08-01` 作为排序依据，同时写 `period: 2026年8月` 作为对外显示的时间。
 - 配图可放在 [blog/images](blog/images)。在头部用 `cover: sensor.jpg` 指定封面，用 `cover_alt: 传感器照片` 添加替代文字。正文插图用 `![传感器照片](../../assets/sensor.jpg)`。实拍题图的来源和许可见站点页脚。
-- 在 [成员成果](blog/member-results.json) 更新一位成员的姓名、方向和一句成果介绍。已有姓名直接编辑对应条目。
+- 在 [成员成果](blog/member-results.json) 更新一位成员的姓名、方向和一句成果介绍。已有姓名直接编辑对应条目。用 `period` 填成果的记录日期或月份，用 `place` 填相关活动或实践的地点。资料缺失时可以留空。
 - 修改旧文可点文章底部的「在 GitHub 上编辑」。也可以[发起讨论或勘误](https://github.com/chenzehao092-alt/uestc-hmia-portal/issues/new)。
 
 仓库、草稿分支和讨论都可能公开。请使用可公开的署名和配图，个人原件与内部资料留在原保管位置。
