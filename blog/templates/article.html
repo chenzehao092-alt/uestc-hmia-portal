@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
+{% from 'activity-date.html' import activity_date %}
 {% block main %}
 <article class="wrap story">
   <header class="story-head">
     <a class="text-link back" href="{{ base }}activities/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 活动记录</a>
     <h1>{{ item.title }}</h1>
-    <div class="activity-meta"><time datetime="{{ item.sort.isoformat() }}">{{ item.period }}</time><span>{{ item.track }}</span><span>{{ item.author }}</span></div>
+    <div class="activity-meta">{{ activity_date(item) }}<span>{{ item.track }}</span><span>{{ item.author }}</span></div>
   </header>
   {% if item.cover %}<img class="story-image" src="{{ base }}assets/{{ item.cover }}" width="1280" height="720" fetchpriority="high" alt="{{ item.cover_alt }}">{% endif %}
   <div class="prose">{{ item.body|safe }}</div>

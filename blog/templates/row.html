@@ -1,6 +1,7 @@
+{% from 'activity-date.html' import activity_date %}
 <li class="activity-row" data-track="{{ row.track }}">
   <a href="{{ base }}{{ row.url }}">
-    <span class="activity-meta"><time datetime="{{ row.sort.isoformat() }}">{{ row.period }}</time><span>{{ row.track }}</span></span>
+    <span class="activity-meta">{{ activity_date(row) }}<span>{{ row.track }}</span></span>
     {% if section %}<h2>{{ row.title }}</h2><p>{{ row.summary }}</p>{% else %}<h3>{{ row.title }}</h3>{% endif %}
     {{ diagonal }}
   </a>

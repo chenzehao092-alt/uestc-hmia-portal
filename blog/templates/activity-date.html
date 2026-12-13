@@ -1,0 +1,7 @@
+{% macro activity_date(item) -%}
+  {%- if item.calendar_date -%}
+    <time class="activity-date" datetime="{{ item.calendar_date }}">{{ item.period }}</time>
+  {%- else -%}
+    <span class="activity-date">{{ item.period }}</span>
+  {%- endif -%}
+{%- endmacro %}

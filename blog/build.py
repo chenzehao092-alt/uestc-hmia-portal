@@ -42,9 +42,11 @@ def articles(folder):
         if not body.strip():
             raise ValueError(f"{path.name} 缺少正文")
         day = date.fromisoformat(str(meta["date"]))
+        period = meta.get("period")
         items.append(dict(
             title=meta["title"], author=meta["author"], summary=meta["summary"],
-            period=meta.get("period", f"{day.year}年{day.month}月{day.day}日"),
+            period=period or f"{day.year}年{day.month}月{day.day}日",
+            calendar_date=None if period else day.isoformat(),
             sort=day, track=TRACKS[meta["track"]], cover=meta.get("cover", ""),
             cover_alt=meta.get("cover_alt", ""),
             url=f"{folder}/{path.stem}/", file=path.relative_to(ROOT).as_posix(),

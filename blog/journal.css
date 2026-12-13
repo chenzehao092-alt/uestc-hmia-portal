@@ -93,9 +93,9 @@ nav a:is([aria-current],:hover):after { transform: scaleX(1); }
 .text-link { gap: 9px; min-height: 44px; width: fit-content; }
 .hero-base { display: flex; align-items: center; min-height: clamp(88px,11svh,114px); border-top: 1px solid #d0e4ff38; gap: 12px; }
 .latest { min-height: 44px; gap: 22px; font-size: 15px; }
-.latest span { display: inline-flex; align-items: center; color: var(--accent); gap: 12px; }
-.latest span:before { content: ""; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 14px #69c2ff; }
-.latest time { color: var(--muted); font-variant-numeric: tabular-nums; padding-left: 22px; border-left: 1px solid #ffffff38; line-height: 1.1; }
+.latest > :first-child { display: inline-flex; align-items: center; color: var(--accent); gap: 12px; }
+.latest > :first-child::before { content: ""; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 14px #69c2ff; }
+.latest .activity-date { padding-left: 22px; border-left: 1px solid #ffffff38; line-height: 1.1; }
 .latest strong { font-weight: 500; }
 #motion { margin-left: auto; border: 1px solid #ffffff44; }
 #motion svg { width: 18px; height: 18px; stroke-width: 2.4; }
@@ -115,8 +115,8 @@ h1 em,h2 em { display: inline-block; margin-left: .4em; font: italic .66em/1.1 I
 .activity-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .lead-activity a:hover img { transform: scale(1.03); }
 .activity-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; color: var(--accent); }
-.activity-meta time { color: var(--muted); font-variant-numeric: tabular-nums; }
-.activity-meta span { border-left: 1px solid #405369; padding-left: 16px; line-height: 1.1; }
+.activity-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+.activity-meta > span:not(.activity-date) { border-left: 1px solid #405369; padding-left: 16px; line-height: 1.1; }
 .lead-activity .activity-meta { margin: 22px 0 10px; }
 .lead-activity h3 { font-size: clamp(22px,2vw,34px); hanging-punctuation: first; }
 .lead-activity p,.activity-row p { margin-top: 10px; color: var(--muted); text-wrap: pretty; }
@@ -203,7 +203,7 @@ dialog::backdrop { background: #01050bd9; }
 }
 @media (max-width:1080px) {
   .activity-archive .activity-meta { flex-direction: column; align-items: start; }
-  .activity-archive .activity-meta span { padding: 0; border: 0; }
+  .activity-archive .activity-meta > span:not(.activity-date) { padding: 0; border: 0; }
   .hero-art { width: 109vw; left: 51.5%; }
   .hero h1 { font-size: 5.9vw; }
   .hero-copy p { font-size: max(16px,1.72vw); }
@@ -223,8 +223,8 @@ dialog::backdrop { background: #01050bd9; }
   .hero-art img,.hero-art canvas { left: 50%; top: 50%; max-width: none; width: min(198vw,190cqh); mask-image: linear-gradient(to left, transparent, #000 5%); height: auto; translate: -70.66% -50%; }
   .hero-base { grid-row: 3; min-height: 94px; padding-block: 12px; }
   .latest { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
-  .latest time { padding-left: 12px; }
-  .latest span,.latest time { font-size: 13px; }
+  .latest .activity-date { padding-left: 12px; }
+  .latest { font-size: 13px; }
   .latest strong { grid-column: 1/-1; font-size: 15px; }
   .latest svg { display: none; }
   .activities-grid,.people { grid-template-columns: 1fr; gap: 36px; }
@@ -237,7 +237,7 @@ dialog::backdrop { background: #01050bd9; }
   .people a { width: fit-content; }
   .activity-archive .activity-row a { grid-template-columns: minmax(0,1fr) auto; padding-block: 26px; gap: 10px; }
   .activity-archive .activity-meta { grid-column: 1/-1; grid-row: 1; flex-direction: row; align-items: center; }
-  .activity-archive .activity-meta span { border-left: 1px solid #405369; padding-left: 16px; }
+  .activity-archive .activity-meta > span:not(.activity-date) { border-left: 1px solid #405369; padding-left: 16px; }
   .activity-archive h2 { grid-column: 1; }
   .activity-archive p { grid-column: 1/-1; }
   .activity-archive svg { grid-area: 2/2; }
