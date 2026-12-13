@@ -2,15 +2,15 @@
 {% block main %}
 <article class="wrap story">
   <header class="story-head">
-    <a class="text-link back" href="{{ base }}activities/"><span aria-hidden="true">←</span> 活动记录</a>
+    <a class="text-link back" href="{{ base }}activities/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 活动记录</a>
     <h1>{{ item.title }}</h1>
     <div class="activity-meta"><time datetime="{{ item.sort.isoformat() }}">{{ item.period }}</time><span>{{ item.track }}</span><span>{{ item.author }}</span></div>
   </header>
   {% if item.cover %}<img class="story-image" src="{{ base }}assets/{{ item.cover }}" width="1280" height="720" fetchpriority="high" alt="{{ item.cover_alt }}">{% endif %}
   <div class="prose">{{ item.body|safe }}</div>
   <div class="story-end">
-    <a class="text-link" href="{{ repo }}/edit/main/{{ item.file }}">编辑活动记录 <span aria-hidden="true">↗</span></a>
-    {% if following %}<a class="text-link" href="{{ base }}{{ following.url }}">下一场 · {{ following.title }} <span aria-hidden="true">↗</span></a>{% endif %}
+    <a class="text-link" href="{{ repo }}/edit/main/{{ item.file }}">编辑活动记录 {{ diagonal }}</a>
+    {% if following %}<a class="text-link" href="{{ base }}{{ following.url }}">更早的活动 · {{ following.title }} {{ diagonal }}</a>{% endif %}
   </div>
 </article>
 {% endblock %}

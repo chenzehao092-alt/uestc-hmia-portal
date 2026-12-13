@@ -2,6 +2,7 @@
   {% for member in roster %}
   <li class="member-row" data-track="{{ member.track }}">
     <strong class="member-name">{{ member.name }}</strong>
+    <span>{{ member.track }}</span>
     <p>{{ member.summary }}</p>
   </li>
   {% endfor %}

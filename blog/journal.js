@@ -7,7 +7,14 @@ function setMenu(open) {
   menu.setAttribute("aria-label", open ? "收起导航" : "展开导航");
 }
 
-menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+menu.addEventListener("click", () => {
+  const open = !nav.classList.contains("open");
+  setMenu(open);
+  if (open) nav.querySelector("a").focus({preventScroll: true});
+});
+document.addEventListener("focusin", event => {
+  if (!event.target.closest(".mast")) setMenu(false);
+});
 document.addEventListener("click", event => {
   if (!event.target.closest(".mast")) setMenu(false);
 });
@@ -98,3 +105,66 @@ dialog.addEventListener("close", () => find.focus());
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
+
+// Trace the same wave family used in the cortical illustration.
+function signalMotion(canvas) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const button = document.querySelector("#motion");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  let paused = false;
+  let frame, previous = 0, elapsed = 0;
+
+  function draw(now) {
+    frame = requestAnimationFrame(draw);
+    if (now - previous < 32) return;
+    elapsed += Math.min(now - previous, 60) / 1000;
+    previous = now;
+    ctx.clearRect(0, 0, 1500, 900);
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 58; i++) {
+      const t = i / 58;
+      const phase = (elapsed * (.075 + .012 * (i % 5)) + i * .618) % 1;
+      const x = phase * 1060 - 620;
+      const y = 162 + Math.sin(x / 146 + 2 * t) * 89
+        + Math.sin(x / 85 + 3 * t) * 28 + 89 * t - x * .36;
+      const size = i % 6 ? 1.1 : 2.2;
+      ctx.globalAlpha = Math.min(1, phase * 4, (1 - phase) * 8)
+        * Math.max(0, Math.min(1, (445 - y) / 125));
+      ctx.fillStyle = "#bde8ff";
+      ctx.beginPath();
+      ctx.arc(1060 + x, 438 + y, size, 0, Math.PI * 2);
+      ctx.fill();
+      if (size > 2) {
+        const glow = ctx.createRadialGradient(1060+x,438+y,0,1060+x,438+y,14);
+        glow.addColorStop(0, "#4eb8ffb0");
+        glow.addColorStop(1, "transparent");
+        ctx.fillStyle = glow;
+        ctx.fillRect(1046+x,424+y,28,28);
+      }
+    }
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (visible && !paused && !reduced.matches && !document.hidden) {
+      frame = requestAnimationFrame(draw);
+    }
+  }
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    paused = !paused;
+    button.setAttribute("aria-label", paused ? "播放背景动画" : "暂停背景动画");
+    button.querySelector("path").setAttribute("d", paused ? "M7 5l11 7-11 7Z" : "M9 6v12M15 6v12");
+    sync();
+  });
+  reduced.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(canvas);
+}
+
+const signalCanvas = document.querySelector(".hero-art canvas");
+if (signalCanvas) signalMotion(signalCanvas);

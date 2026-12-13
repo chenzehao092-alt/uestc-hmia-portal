@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block main %}
-<div class="wrap inner-page">
-  <header class="page-head"><h1>活动记录</h1><p lang="en">Activities</p></header>
+<div class="wrap inner-page listing">
+  <header class="page-head"><h1>活动记录 <em lang="en">Activities</em></h1></header>
   {% set items = activities %}
   {% include 'filters.html' %}
   <ul class="activity-list activity-archive">

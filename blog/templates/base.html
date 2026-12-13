@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6ef">
+  <meta name="theme-color" content="#060b12">
   <title>{{ title }}{% if section %} · 人机智能协会{% endif %}</title>
   <meta name="description" content="{{ item.summary if item is defined else '电子科技大学人机智能协会。浏览协会活动、成员成果与指导老师。' }}">
   <link rel="icon" href="{{ base }}assets/association-emblem.png">
   <link rel="preload" href="{{ base }}assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  {% if item is not defined %}<link rel="preload" href="{{ base }}assets/fonts/association-serif.ttf" as="font" type="font/ttf" crossorigin>{% endif %}
   <link rel="stylesheet" href="{{ base }}assets/journal.css?v={{ versions['journal.css'] }}">
   <script src="{{ base }}assets/journal.js?v={{ versions['journal.js'] }}" defer></script>
 </head>
-<body data-root="{{ base }}" data-search-url="{{ base }}search.json?v={{ versions['search.json'] }}">
+{% set arrow %}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>{% endset %}
+{% set diagonal %}<svg class="diagonal" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>{% endset %}
+<body data-page="{{ section or 'home' }}" data-root="{{ base }}" data-search-url="{{ base }}search.json?v={{ versions['search.json'] }}">
   <a class="skip" href="#main">跳到正文</a>
   <header class="mast">
     <div class="wrap mast-inner">
       <a href="{{ base }}" class="brand" aria-label="协会首页">
         <img src="{{ base }}assets/association-emblem.png" width="44" height="44" alt="">
-        <span><b lang="en" translate="no">HMIA</b><small>人机智能协会</small></span>
+        <b lang="en" translate="no">HMIA</b>
       </a>
       <nav id="nav" aria-label="网站导航">
         {% for key, label in nav.items() %}
@@ -25,7 +28,8 @@
         {% endfor %}
       </nav>
       <div class="actions">
-        <button type="button" id="find" class="icon-button" aria-label="搜索本站" aria-haspopup="dialog"><span class="lens" aria-hidden="true"></span></button>
+        <button type="button" id="find" class="icon-button" aria-label="搜索本站" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.25"/><path d="m16 16 5 5"/></svg></button>
+        <a class="git" href="{{ repo }}" lang="en">GitHub {{ diagonal }}</a>
         <button type="button" id="hamburger" class="icon-button" aria-controls="nav" aria-expanded="false" aria-label="展开导航"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
       </div>
     </div>
@@ -35,14 +39,15 @@
     <div class="wrap footer-inner">
       <a href="{{ base }}" class="footmark"><img src="{{ base }}assets/association-emblem.png" width="40" height="40" alt="">电子科技大学人机智能协会</a>
       <div class="footer-links">
-        <a href="{{ repo }}/blob/main/CONTRIBUTING.md">活动投稿 <span aria-hidden="true">↗</span></a>
-        <a href="{{ repo }}">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
+        <a href="{{ repo }}/blob/main/CONTRIBUTING.md">活动投稿 {{ diagonal }}</a>
+        <a href="{{ repo }}">GitHub {{ diagonal }}</a>
+        <a href="#main">回到顶部 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
       </div>
     </div>
     <p class="wrap photo-credits">
-      题图实拍 ·
-      <span><a href="https://commons.wikimedia.org/wiki/Special:PermanentLink/1302064292">Caio.st.oliveira</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</span>
+      <span>脑表面点云改绘自 <a href="https://brainder.org/research/brain-for-blender/">Anderson Winkler · Brain for Blender</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）</span>
+      <span>实拍题图</span>
+
       <span><a href="https://commons.wikimedia.org/wiki/File:EEG_Cap_on_melon.jpg">Sdwilli</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</span>
       <span><a href="https://commons.wikimedia.org/wiki/File:Robot_arm_works_on_a_small_component_in_a_lab_setting.jpg">Nenad Stojković</a>（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>）</span>
       · 已裁切及压缩

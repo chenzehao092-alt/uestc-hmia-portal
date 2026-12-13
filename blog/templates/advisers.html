@@ -1,7 +1,7 @@
 <section class="chapter advisers" id="advisers" aria-labelledby="advisers-heading">
   <header class="section-head">
     {% set heading = 'h1' if section == 'about' else 'h2' %}
-    <{{ heading }} id="advisers-heading">协会指导老师 <em lang="en">Advisers</em></{{ heading }}>
+    <{{ heading }} id="advisers-heading">指导老师 <em lang="en">Advisers</em></{{ heading }}>
   </header>
   <div class="people">
     {% set name_heading = 'h2' if section == 'about' else 'h3' %}
@@ -14,7 +14,7 @@
       <{{ name_heading }} class="adviser-name">{{ name }}</{{ name_heading }}>
       <strong>{{ role }}</strong>
       <p>{{ bio }}</p>
-      <a href="https://faculty.uestc.edu.cn/{{ id }}/zh_CN/index.htm" aria-label="{{ name }}的教师主页">教师主页 <span aria-hidden="true">&nbsp;↗</span></a>
+      <a href="https://faculty.uestc.edu.cn/{{ id }}/zh_CN/index.htm" aria-label="{{ name }}的教师主页">教师主页 {{ diagonal }}</a>
     </article>
     {% endfor %}
   </div>
